@@ -3,51 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SaCeDA - Saarland Center for Digital Archaeology</title>
+    <meta name="theme-color" content="#071018">
+    <meta name="description" content="SaCeDA – das Saarland Center for Digital Archaeology. Projekte, Kompetenzen und digitale Methoden im Forschungsverbund entdecken.">
+    <title>SaCeDA – Saarland Center for Digital Archaeology</title>
     <link rel="stylesheet" href="styles.css">
-    <!-- D3.js ist wichtig für das neue Netzwerk -->
-    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="js/d3.v7.min.js"></script>
 </head>
 <body>
+    <div class="site-atmosphere" aria-hidden="true">
+        <span class="atmosphere-grain"></span>
+        <span class="atmosphere-strata"></span>
+        <span class="ambient-orb ambient-orb-one"></span>
+        <span class="ambient-orb ambient-orb-two"></span>
+        <span class="ambient-orb ambient-orb-three"></span>
+        <span class="atmosphere-cursor"></span>
+    </div>
 
-    <!-- Navigation -->
-    <nav class="navbar">
+    <a class="skip-link" href="#app-content">Zum Inhalt springen</a>
+
+    <nav class="navbar" aria-label="Hauptnavigation">
         <div class="nav-container">
-            <div class="logo">SaCeDA</div>
-            <ul class="nav-links">
-                <li><a href="#" data-page="home" class="active" data-i18n="nav_home">Home</a></li>
-                <li><a href="#" data-page="projects" data-i18n="nav_projects">Projekte</a></li>
-                <li><a href="#" data-page="people" data-i18n="nav_people">Team</a></li>
-                <li><a href="#" data-page="methods" data-i18n="nav_methods">Methoden</a></li>
-                <li><a href="#" data-page="teaching" data-i18n="nav_teaching">Lehre</a></li>
-                <li><a href="network-explorer.html" target="_blank" class="special-link">Explorer ↗</a></li>
+            <button class="brand" type="button" aria-label="SaCeDA Startseite">
+                <span class="brand-mark" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+                <span class="brand-copy">
+                    <strong>SaCeDA</strong>
+                    <small>Saarland Center for Digital Archaeology</small>
+                </span>
+            </button>
+
+            <ul class="nav-links" id="primary-nav">
+                <li><a href="#home" data-page="home" class="active" data-i18n="nav_home">Start</a></li>
+                <li><a href="#projects" data-page="projects" data-i18n="nav_projects">Projekte</a></li>
+                <li><a href="#people" data-page="people" data-i18n="nav_people">Team</a></li>
+                <li><a href="#methods" data-page="methods" class="nav-explorer" data-i18n="nav_methods">Explorer</a></li>
+                <li><a href="#teaching" data-page="teaching" data-i18n="nav_teaching">Lehre</a></li>
             </ul>
-            
-            <!-- Sprachumschalter -->
-            <button id="lang-toggle" class="lang-btn">EN</button>
-            
-            <!-- Mobile Menu Button (Optional, Layout-ready) -->
-            <button class="mobile-menu-btn" style="display:none;">☰</button>
+
+            <div class="nav-actions">
+                <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch to English">EN</button>
+                <button class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+                    <span></span><span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
-    <!-- Content Area -->
-    <main id="app-content">
-        <!-- Inhalte werden durch app.js generiert -->
-    </main>
+    <main id="app-content" tabindex="-1" aria-live="polite"></main>
 
-    <!-- Footer -->
     <footer>
         <div class="footer-content">
-            <p>&copy; 2025 Saarland Center for Digital Archaeology</p>
-            <div class="logos">
-                <span data-i18n="footer_uni">Universität des Saarlandes</span> | 
-                <span data-i18n="footer_lda">Landesdenkmalamt Saarland</span>
+            <div class="footer-brand">
+                <span class="brand-mark small" aria-hidden="true"><span></span><span></span><span></span></span>
+                <div>
+                    <strong>SaCeDA</strong>
+                    <p data-i18n="footer_claim">Digitale Archäologie vernetzt Forschung, Technologie und kulturelles Erbe.</p>
+                </div>
+            </div>
+            <div class="footer-meta">
+                <div class="footer-institutions">
+                    <span data-i18n="footer_uni">Universität des Saarlandes</span>
+                    <span data-i18n="footer_lda">Landesdenkmalamt Saarland</span>
+                </div>
+                <div class="legal-links">
+                    <a href="https://www.uni-saarland.de/impressum.html" target="_blank" rel="noopener">Impressum</a>
+                    <a href="datenschutz.html">Datenschutz</a>
+                </div>
+                <p class="copyright">&copy; 2025 Saarland Center for Digital Archaeology</p>
             </div>
         </div>
     </footer>
 
-    <!-- Skripte -->
     <script src="app.js"></script>
     <script src="methods-graph.js"></script>
 </body>

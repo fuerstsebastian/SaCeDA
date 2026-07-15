@@ -1,332 +1,391 @@
-/**
- * Methods & Competencies Graph
- * Generates a graph: People <-> Methods/Application Fields
- * based on the path: Person -> Project -> Method
- */
-
 window.methodGraph = {
-    // Globale Events für die Buttons
-    selectAll: (type) => window.dispatchEvent(new CustomEvent('mg-select-all', { detail: { type } })),
-    deselectAll: (type) => window.dispatchEvent(new CustomEvent('mg-deselect-all', { detail: { type } }))
+    selectAll(type) {
+        window.dispatchEvent(new CustomEvent('saceda-graph-filter', { detail: { type, active: true } }));
+    },
+    deselectAll(type) {
+        window.dispatchEvent(new CustomEvent('saceda-graph-filter', { detail: { type, active: false } }));
+    }
 };
 
-window.initCompetenceGraph = function(fullData, containerId) {
+window.initCompetenceGraph = function initCompetenceGraph(fullData, containerId, labels = {}) {
+    if (window.__sacedaGraphCleanup) window.__sacedaGraphCleanup();
+
     const container = document.getElementById(containerId);
-    if (!container) return;
-    
-    // --- 1. DATA PREPARATION ---
-    
-    const peopleNodes = fullData.nodes.filter(n => n.attributes.role === 'Person');
-    // Wir trennen Methoden und Anwendungsfelder für die Liste, im Graph sind sie zusammen
-    const methodNodes = fullData.nodes.filter(n => n.attributes.role === 'Method');
-    const fieldNodes = fullData.nodes.filter(n => n.attributes.role === 'Application Field');
-    const allCompetenceNodes = [...methodNodes, ...fieldNodes];
-    
-    const projectNodes = fullData.nodes.filter(n => n.attributes.role === 'Project');
+    if (!container || !fullData?.nodes || !window.d3) return;
 
-    const peopleMap = new Map(peopleNodes.map(n => [n.key, n]));
-    const compMap = new Map(allCompetenceNodes.map(n => [n.key, n]));
-    const edges = fullData.edges;
+    const allNodes = fullData.nodes.map(node => ({ ...node, attributes: { ...node.attributes } }));
+    const edges = fullData.edges || [];
+    const peopleNodes = allNodes.filter(node => node.attributes.role === 'Person');
+    const methodNodes = allNodes.filter(node => node.attributes.role === 'Method');
+    const fieldNodes = allNodes.filter(node => node.attributes.role === 'Application Field');
+    const competenceNodes = [...methodNodes, ...fieldNodes];
+    const projectNodes = allNodes.filter(node => node.attributes.role === 'Project');
+    const peopleMap = new Map(peopleNodes.map(node => [node.key, node]));
+    const competenceMap = new Map(competenceNodes.map(node => [node.key, node]));
 
-    // --- 2. HIERARCHIE AUFBAUEN (Für die Liste) ---
-    // Wir suchen Eltern-Kind-Beziehungen: has_subcategory
-    const hierarchy = {
-        roots: [],      // Rang 1 Methoden
-        children: {},   // ParentID -> [ChildNodes]
-        fields: fieldNodes // Anwendungsfelder sind separat
+    const hierarchy = { roots: [], children: {}, fields: fieldNodes };
+    competenceNodes.forEach(node => { hierarchy.children[node.key] = []; });
+    edges.forEach(edge => {
+        if (edge.attributes?.relation !== 'has_subcategory') return;
+        const child = competenceMap.get(edge.target);
+        if (child && hierarchy.children[edge.source]) hierarchy.children[edge.source].push(child);
+    });
+    hierarchy.roots = methodNodes.filter(node => Number(node.attributes.rang) === 1);
+
+    const adjacency = new Map();
+    const addAdjacent = (source, target) => {
+        if (!adjacency.has(source)) adjacency.set(source, new Set());
+        adjacency.get(source).add(target);
     };
-
-    // Initialisiere Children Map
-    allCompetenceNodes.forEach(n => hierarchy.children[n.key] = []);
-
-    // Finde Beziehungen
-    edges.forEach(e => {
-        if (e.attributes.relation === 'has_subcategory') {
-            if (hierarchy.children[e.source]) {
-                // Das Ziel ist ein Kind der Quelle
-                const childNode = compMap.get(e.target);
-                if(childNode) hierarchy.children[e.source].push(childNode);
-            }
-        }
+    edges.forEach(edge => {
+        addAdjacent(edge.source, edge.target);
+        addAdjacent(edge.target, edge.source);
     });
 
-    // Finde Root Methoden (Rang 1)
-    hierarchy.roots = methodNodes.filter(n => parseFloat(n.attributes.rang) === 1);
-
-    // --- 3. KOMPETENZ-BERECHNUNG (Inference Algorithm) ---
-    // Person -> Projekt -> Methode = Kante
-    
-    const competenceLinks = new Map(); // "PersonID-MethodID" -> LinkObj
-
-    projectNodes.forEach(proj => {
-        const connectedPeople = [];
-        const connectedMethods = [];
-
-        edges.forEach(e => {
-            // Person <-> Projekt
-            if (e.source === proj.key && peopleMap.has(e.target)) connectedPeople.push(peopleMap.get(e.target));
-            if (e.target === proj.key && peopleMap.has(e.source)) connectedPeople.push(peopleMap.get(e.source));
-
-            // Projekt <-> Methode/AppField
-            if (e.source === proj.key && compMap.has(e.target)) connectedMethods.push(compMap.get(e.target));
-            if (e.target === proj.key && compMap.has(e.source)) connectedMethods.push(compMap.get(e.source));
-        });
-
-        // Kreuzprodukt
-        connectedPeople.forEach(p => {
-            connectedMethods.forEach(m => {
-                const linkId = `${p.key}-${m.key}`;
-                if (!competenceLinks.has(linkId)) {
-                    competenceLinks.set(linkId, { source: p.key, target: m.key, weight: 0 });
-                }
-                competenceLinks.get(linkId).weight += 1;
+    const inferredLinks = new Map();
+    projectNodes.forEach(project => {
+        const neighbours = [...(adjacency.get(project.key) || [])];
+        const connectedPeople = neighbours.filter(key => peopleMap.has(key));
+        const connectedCompetencies = neighbours.filter(key => competenceMap.has(key));
+        connectedPeople.forEach(personKey => {
+            connectedCompetencies.forEach(competenceKey => {
+                const id = `${personKey}-${competenceKey}`;
+                if (!inferredLinks.has(id)) inferredLinks.set(id, { source: personKey, target: competenceKey, weight: 0 });
+                inferredLinks.get(id).weight += 1;
             });
         });
     });
 
-    let graphNodes = [...peopleNodes, ...allCompetenceNodes];
-    let graphLinks = Array.from(competenceLinks.values());
-
-    // --- 4. D3 VISUALISIERUNG SETUP ---
-    
-    const width = container.clientWidth;
-    const height = container.clientHeight;
+    const graphNodes = [...peopleNodes, ...competenceNodes];
+    const graphLinks = [...inferredLinks.values()];
+    const activePeople = new Set(peopleNodes.map(node => node.key));
+    const activeCompetencies = new Set(competenceNodes.map(node => node.key));
+    const cleanupHandlers = [];
+    let selectedKey = null;
+    let width = Math.max(container.clientWidth, 360);
+    let height = Math.max(container.clientHeight, 520);
 
     container.innerHTML = '';
-    const svg = d3.select(container).append("svg")
-        .attr("width", "100%")
-        .attr("height", "100%")
-        .attr("viewBox", [0, 0, width, height])
-        .call(d3.zoom().on("zoom", (event) => g.attr("transform", event.transform)));
+    const svg = d3.select(container)
+        .append('svg')
+        .attr('width', '100%')
+        .attr('height', '100%')
+        .attr('viewBox', [0, 0, width, height])
+        .attr('preserveAspectRatio', 'xMidYMid meet')
+        .attr('role', 'img')
+        .attr('aria-label', container.getAttribute('aria-label') || 'Competence network');
 
-    const g = svg.append("g");
+    const graphLayer = svg.append('g');
+    const zoom = d3.zoom()
+        .scaleExtent([0.35, 3.2])
+        .on('zoom', event => graphLayer.attr('transform', event.transform));
+    svg.call(zoom);
 
     const simulation = d3.forceSimulation(graphNodes)
-        .force("link", d3.forceLink(graphLinks).id(d => d.key).distance(150))
-        .force("charge", d3.forceManyBody().strength(-300))
-        .force("center", d3.forceCenter(width / 2, height / 2))
-        .force("collide", d3.forceCollide().radius(35));
+        .force('link', d3.forceLink(graphLinks).id(node => node.key).distance(link => 118 + Math.min(link.weight, 4) * 8).strength(.34))
+        .force('charge', d3.forceManyBody().strength(node => node.attributes.role === 'Person' ? -430 : -260))
+        .force('center', d3.forceCenter(width / 2, height / 2))
+        .force('x', d3.forceX(width / 2).strength(.025))
+        .force('y', d3.forceY(height / 2).strength(.025))
+        .force('collide', d3.forceCollide().radius(nodeRadius).iterations(2));
 
-    let link = g.append("g").selectAll("line");
-    let node = g.append("g").selectAll("g");
+    let linkSelection = graphLayer.append('g').attr('aria-hidden', 'true').selectAll('line');
+    let nodeSelection = graphLayer.append('g').selectAll('g');
 
-    // --- 5. STATE MANAGEMENT ---
+    function nodeRadius(node) {
+        if (node.attributes.role === 'Person') return 27;
+        const rank = Number(node.attributes.rang) || 3;
+        return rank === 1 ? 31 : rank === 2 ? 24 : 18;
+    }
 
-    const activePeople = new Set(peopleNodes.map(n => n.key));
-    const activeCompetencies = new Set(allCompetenceNodes.map(n => n.key));
+    function circleRadius(node) {
+        if (node.attributes.role === 'Person') return 12;
+        const rank = Number(node.attributes.rang) || 3;
+        return rank === 1 ? 16 : rank === 2 ? 11 : 7;
+    }
+
+    function nodeColor(node) {
+        if (node.attributes.role === 'Person') return '#e89a72';
+        if (node.attributes.role === 'Application Field') return '#5ff3df';
+        return Number(node.attributes.rang) === 1 ? '#55c9ff' : '#3b91bd';
+    }
+
+    function idOf(value) {
+        return typeof value === 'object' ? value.key : value;
+    }
+
+    function visibleLinkIdsFor(key) {
+        const related = new Set([key]);
+        linkSelection.each(link => {
+            const source = idOf(link.source);
+            const target = idOf(link.target);
+            if (source === key) related.add(target);
+            if (target === key) related.add(source);
+        });
+        return related;
+    }
+
+    function updateInspector(node = null) {
+        const inspector = document.getElementById('graph-inspector');
+        if (!inspector) return;
+        if (!node) {
+            inspector.innerHTML = `
+                <span class="inspector-label">${labels.inspectorLabel || 'Active focus'}</span>
+                <strong>${labels.inspectorIdleTitle || 'Explore the network'}</strong>
+                <p>${labels.inspectorIdleText || 'Select a node to highlight its relationships.'}</p>`;
+            return;
+        }
+        const related = visibleLinkIdsFor(node.key);
+        const connections = Math.max(0, related.size - 1);
+        const role = labels.roles?.[node.attributes.role] || node.attributes.role;
+        const german = document.documentElement.lang === 'de';
+        const connectionText = german
+            ? `${connections} direkte ${connections === 1 ? 'Verbindung' : 'Verbindungen'}`
+            : `${connections} direct ${connections === 1 ? 'connection' : 'connections'}`;
+        inspector.innerHTML = `
+            <span class="inspector-label">${labels.inspectorLabel || 'Active focus'}</span>
+            <strong>${node.attributes.label}</strong>
+            <p>${role} · ${connectionText}</p>`;
+    }
+
+    function applyFocus() {
+        if (!selectedKey) {
+            nodeSelection.classed('is-active is-related is-dimmed', false);
+            linkSelection.classed('is-active is-dimmed', false);
+            updateInspector();
+            return;
+        }
+        const related = visibleLinkIdsFor(selectedKey);
+        nodeSelection
+            .classed('is-active', node => node.key === selectedKey)
+            .classed('is-related', node => node.key !== selectedKey && related.has(node.key))
+            .classed('is-dimmed', node => !related.has(node.key));
+        linkSelection
+            .classed('is-active', item => idOf(item.source) === selectedKey || idOf(item.target) === selectedKey)
+            .classed('is-dimmed', item => idOf(item.source) !== selectedKey && idOf(item.target) !== selectedKey);
+        updateInspector(graphNodes.find(node => node.key === selectedKey));
+    }
+
+    function selectNode(key) {
+        selectedKey = selectedKey === key ? null : key;
+        applyFocus();
+    }
 
     function updateGraph() {
-        // Filter Nodes
-        const visibleNodes = graphNodes.filter(n => {
-            if (n.attributes.role === 'Person') return activePeople.has(n.key);
-            return activeCompetencies.has(n.key);
-        });
-
-        const visibleNodeIds = new Set(visibleNodes.map(n => n.key));
-
-        // Filter Links
-        const visibleLinks = graphLinks.filter(l => 
-            visibleNodeIds.has(l.source.key || l.source) && 
-            visibleNodeIds.has(l.target.key || l.target)
+        const visibleNodes = graphNodes.filter(node =>
+            node.attributes.role === 'Person' ? activePeople.has(node.key) : activeCompetencies.has(node.key)
         );
+        const visibleIds = new Set(visibleNodes.map(node => node.key));
+        const visibleLinks = graphLinks.filter(item => visibleIds.has(idOf(item.source)) && visibleIds.has(idOf(item.target)));
 
-        // Update Links
-        link = link.data(visibleLinks, d => `${d.source.key || d.source}-${d.target.key || d.target}`);
-        link.exit().remove();
-        const linkEnter = link.enter().append("line")
-            .attr("stroke", "#4a86e8")
-            .attr("stroke-opacity", 0.4)
-            .attr("stroke-width", d => Math.sqrt(d.weight) * 2);
-        link = linkEnter.merge(link);
+        if (selectedKey && !visibleIds.has(selectedKey)) selectedKey = null;
 
-        // Update Nodes
-        node = node.data(visibleNodes, d => d.key);
-        node.exit().transition().duration(300).attr("opacity", 0).remove();
+        linkSelection = linkSelection.data(visibleLinks, item => `${idOf(item.source)}-${idOf(item.target)}`);
+        linkSelection.exit().transition().duration(220).style('opacity', 0).remove();
+        linkSelection = linkSelection.enter()
+            .append('line')
+            .attr('class', 'graph-link')
+            .attr('stroke-width', item => Math.max(1, Math.sqrt(item.weight) * 1.25))
+            .merge(linkSelection);
 
-        const nodeEnter = node.enter().append("g")
+        nodeSelection = nodeSelection.data(visibleNodes, node => node.key);
+        nodeSelection.exit().transition().duration(220).style('opacity', 0).remove();
+
+        const nodeEnter = nodeSelection.enter()
+            .append('g')
+            .attr('class', node => {
+                const rank = Number(node.attributes.rang) || 3;
+                const role = node.attributes.role.toLowerCase().replace(/[^a-z]+/g, '-');
+                return `graph-node rank-${rank} role-${role}`;
+            })
+            .attr('tabindex', 0)
+            .attr('role', 'button')
+            .attr('aria-label', node => `${node.attributes.label}, ${labels.roles?.[node.attributes.role] || node.attributes.role}`)
+            .on('pointerup', (event, node) => {
+                event.stopPropagation();
+                if (event.defaultPrevented) return;
+                selectNode(node.key);
+            })
+            .on('keydown', (event, node) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    selectNode(node.key);
+                }
+            })
             .call(d3.drag()
-                .on("start", dragstarted)
-                .on("drag", dragged)
-                .on("end", dragended));
+                .on('start', dragStarted)
+                .on('drag', dragged)
+                .on('end', dragEnded));
 
-        // Circles
-        nodeEnter.append("circle")
-            .attr("r", d => {
-                // Größe basierend auf Rang
-                if (d.attributes.role === 'Person') return 15;
-                const rang = parseFloat(d.attributes.rang) || 1;
-                if (rang === 1) return 22;
-                if (rang === 2) return 16;
-                return 10;
-            })
-            .attr("fill", d => {
-                if (d.attributes.role === 'Person') return "#e06666";
-                if (d.attributes.role === 'Application Field') return "#6aa84f";
-                // Methoden: Rang 1 dunkelblau, andere heller
-                return parseFloat(d.attributes.rang) === 1 ? "#4a86e8" : "#75a2eb";
-            })
-            .attr("stroke", "#fff")
-            .attr("stroke-width", 1.5);
+        nodeEnter.append('circle')
+            .attr('r', circleRadius)
+            .attr('fill', nodeColor)
+            .attr('fill-opacity', node => node.attributes.role === 'Method' && Number(node.attributes.rang) > 1 ? .88 : 1)
+            .attr('stroke', node => node.attributes.role === 'Application Field' ? '#b8fff6' : '#d7f5ff')
+            .attr('stroke-opacity', .72)
+            .attr('stroke-width', 1.2);
 
-        // Labels
-        nodeEnter.append("text")
-            .text(d => d.attributes.label)
-            .attr("x", 24)
-            .attr("y", 5)
-            .attr("font-size", d => parseFloat(d.attributes.rang) === 1 ? "14px" : "12px")
-            .attr("font-weight", d => parseFloat(d.attributes.rang) === 1 ? "bold" : "normal")
-            .attr("fill", "#e8eef5")
-            .style("pointer-events", "none")
-            .style("font-family", "sans-serif")
-            .style("text-shadow", "0 1px 3px rgba(0,0,0,0.8)");
+        nodeEnter.append('text')
+            .text(node => node.attributes.label)
+            .attr('x', node => circleRadius(node) + 8)
+            .attr('y', 4)
+            .attr('font-size', node => Number(node.attributes.rang) === 1 ? '12px' : '10.5px')
+            .attr('font-weight', node => Number(node.attributes.rang) === 1 ? 700 : 500)
+            .attr('fill', '#dcebf1')
+            .attr('paint-order', 'stroke')
+            .attr('stroke', 'rgba(4, 12, 18, .88)')
+            .attr('stroke-width', 3)
+            .style('pointer-events', 'none');
 
-        node = nodeEnter.merge(node);
-
+        nodeSelection = nodeEnter.merge(nodeSelection);
         simulation.nodes(visibleNodes);
-        simulation.force("link").links(visibleLinks);
-        simulation.alpha(1).restart();
+        simulation.force('link').links(visibleLinks);
+        simulation.alpha(.9).restart();
+        applyFocus();
     }
 
-    // --- 6. SIDEBAR GENERATION (Recursive Tree) ---
+    function renderMethodTree(items, target, level = 0) {
+        [...items]
+            .sort((a, b) => a.attributes.label.localeCompare(b.attributes.label))
+            .forEach(item => {
+                const row = document.createElement('label');
+                row.className = 'filter-item';
+                row.style.paddingLeft = `${.35 + level * .85}rem`;
+                if (level === 0) row.style.fontWeight = '700';
 
-    // Rekursive Funktion zum Erstellen der Methoden-Liste
-    function renderMethodTree(nodes, container, level = 0) {
-        // Sortieren A-Z
-        nodes.sort((a, b) => a.attributes.label.localeCompare(b.attributes.label));
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.checked = activeCompetencies.has(item.key);
+                checkbox.dataset.graphGroup = 'methods';
+                checkbox.dataset.key = item.key;
+                checkbox.addEventListener('change', () => {
+                    if (checkbox.checked) activeCompetencies.add(item.key);
+                    else activeCompetencies.delete(item.key);
+                    updateGraph();
+                });
 
-        nodes.forEach(node => {
-            const div = document.createElement('div');
-            div.className = 'filter-item';
-            // Einrückung basierend auf Level
-            div.style.paddingLeft = `${level * 20}px`; 
-            // Fettgedruckt für Rang 1
-            if(level === 0) div.style.fontWeight = 'bold';
-            if(level > 0) div.style.fontSize = '0.9em';
+                const text = document.createElement('span');
+                text.textContent = item.attributes.label;
+                row.append(checkbox, text);
+                target.appendChild(row);
 
-            const cb = document.createElement('input');
-            cb.type = 'checkbox';
-            cb.checked = activeCompetencies.has(node.key);
-            cb.dataset.key = node.key; // Wichtig für "Select All" Update
-            cb.className = 'method-cb'; // Marker Klasse
-
-            cb.onchange = (e) => {
-                if(e.target.checked) activeCompetencies.add(node.key);
-                else activeCompetencies.delete(node.key);
-                updateGraph();
-            };
-
-            const label = document.createElement('span');
-            label.textContent = node.attributes.label;
-            label.onclick = () => { cb.checked = !cb.checked; cb.onchange({target:cb}); };
-
-            div.appendChild(cb);
-            div.appendChild(label);
-            container.appendChild(div);
-
-            // Rekursion für Kinder
-            const children = hierarchy.children[node.key];
-            if (children && children.length > 0) {
-                renderMethodTree(children, container, level + 1);
-            }
-        });
+                const children = hierarchy.children[item.key] || [];
+                if (children.length) renderMethodTree(children, target, level + 1);
+            });
     }
 
-    // Render Methods List
-    const methodsListEl = document.getElementById('filter-methods-list');
-    methodsListEl.innerHTML = '';
-    
-    // 1. Methoden Baum
-    renderMethodTree(hierarchy.roots, methodsListEl, 0);
-
-    // 2. Anwendungsfelder (Extra Sektion)
-    if(hierarchy.fields.length > 0) {
-        const sep = document.createElement('div');
-        sep.innerHTML = '<hr style="border:0; border-top:1px solid #444; margin: 10px 0;"><strong>Anwendungsfelder</strong>';
-        sep.style.padding = "5px 0";
-        methodsListEl.appendChild(sep);
-        renderMethodTree(hierarchy.fields, methodsListEl, 0);
+    const methodsList = document.getElementById('filter-methods-list');
+    const peopleList = document.getElementById('filter-people-list');
+    if (methodsList) {
+        renderMethodTree(hierarchy.roots, methodsList);
+        if (hierarchy.fields.length) {
+            const sectionLabel = document.createElement('div');
+            sectionLabel.className = 'filter-section-label';
+            sectionLabel.textContent = labels.applicationFieldsLabel || 'Application fields';
+            methodsList.appendChild(sectionLabel);
+            renderMethodTree(hierarchy.fields, methodsList);
+        }
     }
 
-    // Render People List (Flat)
-    const peopleListEl = document.getElementById('filter-people-list');
-    peopleListEl.innerHTML = '';
-    peopleNodes.sort((a, b) => a.attributes.label.localeCompare(b.attributes.label));
-    
-    peopleNodes.forEach(p => {
-        const div = document.createElement('div');
-        div.className = 'filter-item';
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.checked = true;
-        cb.dataset.key = p.key;
-        cb.className = 'person-cb';
+    if (peopleList) {
+        [...peopleNodes]
+            .sort((a, b) => a.attributes.label.localeCompare(b.attributes.label))
+            .forEach(person => {
+                const row = document.createElement('label');
+                row.className = 'filter-item';
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.checked = true;
+                checkbox.dataset.graphGroup = 'people';
+                checkbox.dataset.key = person.key;
+                checkbox.addEventListener('change', () => {
+                    if (checkbox.checked) activePeople.add(person.key);
+                    else activePeople.delete(person.key);
+                    updateGraph();
+                });
+                const text = document.createElement('span');
+                text.textContent = person.attributes.label;
+                row.append(checkbox, text);
+                peopleList.appendChild(row);
+            });
+    }
 
-        cb.onchange = (e) => {
-            if(e.target.checked) activePeople.add(p.key);
-            else activePeople.delete(p.key);
-            updateGraph();
+    function setGroup(type, active) {
+        const sourceNodes = type === 'people' ? peopleNodes : competenceNodes;
+        const activeSet = type === 'people' ? activePeople : activeCompetencies;
+        activeSet.clear();
+        if (active) sourceNodes.forEach(node => activeSet.add(node.key));
+        document.querySelectorAll(`[data-graph-group="${type}"]`).forEach(checkbox => { checkbox.checked = active; });
+        updateGraph();
+    }
+
+    const onLegacyFilter = event => setGroup(event.detail.type, event.detail.active);
+    window.addEventListener('saceda-graph-filter', onLegacyFilter);
+    cleanupHandlers.push(() => window.removeEventListener('saceda-graph-filter', onLegacyFilter));
+
+    document.querySelectorAll('[data-graph-action]').forEach(button => {
+        const onClick = () => {
+            const [mode, type] = button.dataset.graphAction.split('-');
+            setGroup(type, mode === 'all');
         };
-
-        const label = document.createElement('span');
-        label.textContent = p.attributes.label;
-        label.onclick = () => { cb.checked = !cb.checked; cb.onchange({target:cb}); };
-
-        div.appendChild(cb);
-        div.appendChild(label);
-        peopleListEl.appendChild(div);
+        button.addEventListener('click', onClick);
+        cleanupHandlers.push(() => button.removeEventListener('click', onClick));
     });
 
-    // --- 7. EVENT HANDLERS (Fix für Select All/None) ---
-
-    window.addEventListener('mg-select-all', (e) => {
-        const type = e.detail.type; // 'people' or 'methods'
-        
-        if (type === 'people') {
-            peopleNodes.forEach(n => activePeople.add(n.key));
-            // Checkboxen visuell aktualisieren
-            document.querySelectorAll('.person-cb').forEach(cb => cb.checked = true);
-        } else {
-            allCompetenceNodes.forEach(n => activeCompetencies.add(n.key));
-            document.querySelectorAll('.method-cb').forEach(cb => cb.checked = true);
-        }
-        updateGraph();
+    svg.on('click', event => {
+        if (event.target?.closest?.('.graph-node')) return;
+        selectedKey = null;
+        applyFocus();
     });
 
-    window.addEventListener('mg-deselect-all', (e) => {
-        const type = e.detail.type;
-        
-        if (type === 'people') {
-            activePeople.clear();
-            document.querySelectorAll('.person-cb').forEach(cb => cb.checked = false);
-        } else {
-            activeCompetencies.clear();
-            document.querySelectorAll('.method-cb').forEach(cb => cb.checked = false);
-        }
-        updateGraph();
+    simulation.on('tick', () => {
+        linkSelection
+            .attr('x1', item => item.source.x)
+            .attr('y1', item => item.source.y)
+            .attr('x2', item => item.target.x)
+            .attr('y2', item => item.target.y);
+        nodeSelection.attr('transform', node => `translate(${node.x},${node.y})`);
     });
 
-    // Initial Render
+    function dragStarted(event, node) {
+        if (!event.active) simulation.alphaTarget(.2).restart();
+        node.fx = node.x;
+        node.fy = node.y;
+    }
+
+    function dragged(event, node) {
+        node.fx = event.x;
+        node.fy = event.y;
+    }
+
+    function dragEnded(event, node) {
+        if (!event.active) simulation.alphaTarget(0);
+        node.fx = null;
+        node.fy = null;
+    }
+
+    const resizeObserver = new ResizeObserver(entries => {
+        const entry = entries[0];
+        if (!entry) return;
+        const nextWidth = Math.max(entry.contentRect.width, 360);
+        const nextHeight = Math.max(entry.contentRect.height, 520);
+        if (Math.abs(nextWidth - width) < 2 && Math.abs(nextHeight - height) < 2) return;
+        width = nextWidth;
+        height = nextHeight;
+        svg.attr('viewBox', [0, 0, width, height]);
+        simulation.force('center', d3.forceCenter(width / 2, height / 2));
+        simulation.force('x', d3.forceX(width / 2).strength(.025));
+        simulation.force('y', d3.forceY(height / 2).strength(.025));
+        simulation.alpha(.4).restart();
+    });
+    resizeObserver.observe(container);
+
     updateGraph();
 
-    // D3 Tick
-    simulation.on("tick", () => {
-        link
-            .attr("x1", d => d.source.x)
-            .attr("y1", d => d.source.y)
-            .attr("x2", d => d.target.x)
-            .attr("y2", d => d.target.y);
-        node.attr("transform", d => `translate(${d.x},${d.y})`);
-    });
-
-    function dragstarted(event, d) {
-        if (!event.active) simulation.alphaTarget(0.3).restart();
-        d.fx = d.x; d.fy = d.y;
-    }
-    function dragged(event, d) {
-        d.fx = event.x; d.fy = event.y;
-    }
-    function dragended(event, d) {
-        if (!event.active) simulation.alphaTarget(0);
-        d.fx = null; d.fy = null;
-    }
+    window.__sacedaGraphCleanup = () => {
+        cleanupHandlers.forEach(handler => handler());
+        resizeObserver.disconnect();
+        simulation.stop();
+        svg.on('.zoom', null).on('click', null);
+    };
 };

@@ -1,2776 +1,434 @@
-{
-  "attributes": {
-    "creator": "Gephi 0.10.1"
+// SaCeDA Network Visualization - Corrected Version
+
+const CONFIG = {
+  dataUrl: 'data/network.json',
+  linksUrl: 'data/external-links.json',
+  // Scale factor to adjust Gephi coordinates to a reasonable SVG size
+  scaleFactor: 1.0,
+  // Visual sizes
+  nodeRadius: {
+    method_rank1: 180,  // Much larger
+    method_rank2: 100,
+    method_rank3: 60,
+    other: 90
   },
-  "options": {
-    "multi": false,
-    "allowSelfLoops": true,
-    "type": "mixed"
+  fontSize: {
+    method_rank1: 100,
+    method_rank2: 95,
+    method_rank3: 85,
+    other: 85
   },
-  "nodes": [
-    {
-      "key": "1",
-      "attributes": {
-        "label": "Data Acquisition",
-        "x": -712.0743,
-        "y": 1318.6869,
-        "z": 0.004586823,
-        "size": 120.0,
-        "color": "#4a86e8",
-        "rang": 1.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "13",
-      "attributes": {
-        "label": "Data Management \u0026 Modelling",
-        "x": -298.28918,
-        "y": 19.90747,
-        "z": 0.007135828,
-        "size": 120.0,
-        "color": "#4a86e8",
-        "rang": 1.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "17",
-      "attributes": {
-        "label": "Computational Archaeology (Analysis)",
-        "x": -388.81128,
-        "y": 530.6478,
-        "z": 0.006291913,
-        "size": 120.0,
-        "color": "#4a86e8",
-        "rang": 1.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "28",
-      "attributes": {
-        "label": "Visualization \u0026 Communication",
-        "x": -1091.9299,
-        "y": 2237.1963,
-        "z": 0.0013077242,
-        "size": 120.0,
-        "color": "#37a2bd",
-        "rang": 1.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "33",
-      "attributes": {
-        "label": "Theory \u0026 Reflection",
-        "x": -569.2007,
-        "y": 884.6256,
-        "z": 0.008777535,
-        "size": 120.0,
-        "color": "#4a86e8",
-        "rang": 1.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "59",
-      "attributes": {
-        "label": "UdS | VFG",
-        "x": 1223.3269,
-        "y": 3489.3506,
-        "z": 0.004087446,
-        "size": 80.0,
-        "color": "#f6b26b",
-        "rang": "null",
-        "role": "Institution"
-      }
-    },
-    {
-      "key": "60",
-      "attributes": {
-        "label": "University Curriculum",
-        "x": -1554.2148,
-        "y": 799.78076,
-        "z": 0.002490348,
-        "size": 80.0,
-        "color": "#45818e",
-        "rang": "null",
-        "role": "Teaching"
-      }
-    },
-    {
-      "key": "61",
-      "attributes": {
-        "label": "UdS | Klassische Archäologie",
-        "x": -6025.065,
-        "y": 1109.0848,
-        "z": 0.0027060958,
-        "size": 80.0,
-        "color": "#f6b26b",
-        "rang": "null",
-        "role": "Institution"
-      }
-    },
-    {
-      "key": "62",
-      "attributes": {
-        "label": "Landesdenkmalamt Saarland",
-        "x": -2117.4812,
-        "y": 3726.6748,
-        "z": 1.3240079E-4,
-        "size": 80.0,
-        "color": "#f6b26b",
-        "rang": "null",
-        "role": "Institution"
-      }
-    },
-    {
-      "key": "2",
-      "attributes": {
-        "label": "Spatial Data Acquisition",
-        "x": -484.23004,
-        "y": -647.3709,
-        "z": 0.0033061178,
-        "size": 74.28571,
-        "color": "#75a2eb",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "6",
-      "attributes": {
-        "label": "Object \u0026 Material Data Acquisition",
-        "x": -466.05127,
-        "y": -668.9619,
-        "z": 0.0028659164,
-        "size": 74.28571,
-        "color": "#75a2eb",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "10",
-      "attributes": {
-        "label": "Other Acquisition Methods",
-        "x": -489.9522,
-        "y": -649.74774,
-        "z": 0.0017802021,
-        "size": 74.28571,
-        "color": "#75a2eb",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "14",
-      "attributes": {
-        "label": "Research Data Management (RDM)",
-        "x": -1981.748,
-        "y": -582.7429,
-        "z": 0.009533616,
-        "size": 74.28571,
-        "color": "#75a2eb",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "15",
-      "attributes": {
-        "label": "Databases \u0026 Repositories",
-        "x": -1973.938,
-        "y": -542.6588,
-        "z": 0.0022843345,
-        "size": 74.28571,
-        "color": "#75a2eb",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "16",
-      "attributes": {
-        "label": "Data Modelling \u0026 Ontologies",
-        "x": 1034.8015,
-        "y": -1746.3904,
-        "z": 0.00800789,
-        "size": 74.28571,
-        "color": "#75a2eb",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "18",
-      "attributes": {
-        "label": "Spatial Analysis (GIS)",
-        "x": 1044.2144,
-        "y": -1753.2181,
-        "z": 0.009161541,
-        "size": 74.28571,
-        "color": "#75a2eb",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "21",
-      "attributes": {
-        "label": "Quantitative Analysis \u0026 Statistics",
-        "x": 1078.6642,
-        "y": -1768.7725,
-        "z": 0.0038115783,
-        "size": 74.28571,
-        "color": "#75a2eb",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "23",
-      "attributes": {
-        "label": "Network Analysis (SNA)",
-        "x": 1009.89014,
-        "y": -1735.7314,
-        "z": 0.0043285205,
-        "size": 74.28571,
-        "color": "#75a2eb",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "26",
-      "attributes": {
-        "label": "Computer Simulations",
-        "x": 1003.8486,
-        "y": -1772.2632,
-        "z": 0.0037051453,
-        "size": 74.28571,
-        "color": "#75a2eb",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "29",
-      "attributes": {
-        "label": "3D Modelling \u0026 Reconstruction",
-        "x": -2666.4297,
-        "y": 2408.119,
-        "z": 0.0074226945,
-        "size": 74.28571,
-        "color": "#37a2bd",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "30",
-      "attributes": {
-        "label": "Immersive Technologies (VR/AR)",
-        "x": -3214.8037,
-        "y": 2272.1594,
-        "z": 0.0076084267,
-        "size": 74.28571,
-        "color": "#37a2bd",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "31",
-      "attributes": {
-        "label": "Digital Cartography \u0026 WebGIS",
-        "x": -3499.211,
-        "y": 2464.6067,
-        "z": 0.0038715668,
-        "size": 74.28571,
-        "color": "#37a2bd",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "32",
-      "attributes": {
-        "label": "Science Communication \u0026 Public Outreach",
-        "x": -2365.5737,
-        "y": 2745.1848,
-        "z": 0.007033981,
-        "size": 74.28571,
-        "color": "#37a2bd",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "34",
-      "attributes": {
-        "label": "Methodological Reflection",
-        "x": -3850.5925,
-        "y": -363.4874,
-        "z": 0.009127572,
-        "size": 74.28571,
-        "color": "#75a2eb",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "35",
-      "attributes": {
-        "label": "Theory of Digital Archaeology",
-        "x": -3005.757,
-        "y": -567.8444,
-        "z": 0.004683827,
-        "size": 74.28571,
-        "color": "#75a2eb",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "65",
-      "attributes": {
-        "label": "Artificial Intelligence (AI)",
-        "x": 1035.2522,
-        "y": -1763.8517,
-        "z": 0.0040269424,
-        "size": 74.28571,
-        "color": "#75a2eb",
-        "rang": 2.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "11",
-      "attributes": {
-        "label": "Citizen Science",
-        "x": -1784.9766,
-        "y": 2807.091,
-        "z": 0.0054882406,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "36",
-      "attributes": {
-        "label": "Landscape Archaeology",
-        "x": -2627.7231,
-        "y": 1693.4923,
-        "z": 0.009791721,
-        "size": 72.0,
-        "color": "#6aa84f",
-        "rang": "null",
-        "role": "Application Field"
-      }
-    },
-    {
-      "key": "37",
-      "attributes": {
-        "label": "Building Archaeology",
-        "x": -2533.2014,
-        "y": 2337.4126,
-        "z": 0.004808836,
-        "size": 72.0,
-        "color": "#6aa84f",
-        "rang": "null",
-        "role": "Application Field"
-      }
-    },
-    {
-      "key": "38",
-      "attributes": {
-        "label": "Image \u0026 Object Science",
-        "x": -2237.2454,
-        "y": 597.0764,
-        "z": 0.007872079,
-        "size": 72.0,
-        "color": "#6aa84f",
-        "rang": "null",
-        "role": "Application Field"
-      }
-    },
-    {
-      "key": "39",
-      "attributes": {
-        "label": "Cultural Heritage Studies",
-        "x": -2147.9863,
-        "y": 1194.3689,
-        "z": 0.0050708074,
-        "size": 72.0,
-        "color": "#6aa84f",
-        "rang": "null",
-        "role": "Application Field"
-      }
-    },
-    {
-      "key": "40",
-      "attributes": {
-        "label": "Katharina Meinecke",
-        "x": -5540.7886,
-        "y": 312.18185,
-        "z": 0.005530531,
-        "size": 72.0,
-        "color": "#e06666",
-        "rang": "null",
-        "role": "Person"
-      }
-    },
-    {
-      "key": "41",
-      "attributes": {
-        "label": "Nils Schnorr",
-        "x": -5247.502,
-        "y": 1381.4408,
-        "z": 0.0020528473,
-        "size": 72.0,
-        "color": "#e06666",
-        "rang": "null",
-        "role": "Person"
-      }
-    },
-    {
-      "key": "42",
-      "attributes": {
-        "label": "Sascha Schmitz",
-        "x": -5225.583,
-        "y": 942.14685,
-        "z": 0.0026549655,
-        "size": 72.0,
-        "color": "#e06666",
-        "rang": "null",
-        "role": "Person"
-      }
-    },
-    {
-      "key": "43",
-      "attributes": {
-        "label": "Britta Özen-Kleine",
-        "x": -5360.3066,
-        "y": 2038.5609,
-        "z": 0.006296474,
-        "size": 72.0,
-        "color": "#e06666",
-        "rang": "null",
-        "role": "Person"
-      }
-    },
-    {
-      "key": "44",
-      "attributes": {
-        "label": "Sebastian Fürst",
-        "x": 1209.2787,
-        "y": 2536.2104,
-        "z": 0.008749149,
-        "size": 72.0,
-        "color": "#e06666",
-        "rang": "null",
-        "role": "Person"
-      }
-    },
-    {
-      "key": "45",
-      "attributes": {
-        "label": "Sabine Hornung",
-        "x": 695.9695,
-        "y": 2865.1902,
-        "z": 0.006698628,
-        "size": 72.0,
-        "color": "#e06666",
-        "rang": "null",
-        "role": "Person"
-      }
-    },
-    {
-      "key": "46",
-      "attributes": {
-        "label": "Arno Braun",
-        "x": 246.79295,
-        "y": 3173.0535,
-        "z": 0.008108475,
-        "size": 72.0,
-        "color": "#e06666",
-        "rang": "null",
-        "role": "Person"
-      }
-    },
-    {
-      "key": "47",
-      "attributes": {
-        "label": "Simon Matzerath",
-        "x": -1661.6063,
-        "y": 3480.9514,
-        "z": 1.8721663E-4,
-        "size": 72.0,
-        "color": "#e06666",
-        "rang": "null",
-        "role": "Person"
-      }
-    },
-    {
-      "key": "48",
-      "attributes": {
-        "label": "Steve Bödecker",
-        "x": -2333.0623,
-        "y": 3254.337,
-        "z": 0.002088453,
-        "size": 72.0,
-        "color": "#e06666",
-        "rang": "null",
-        "role": "Person"
-      }
-    },
-    {
-      "key": "49",
-      "attributes": {
-        "label": "Vom Gipsabguss zur Punktwolke",
-        "x": -4608.489,
-        "y": 28.351742,
-        "z": 0.006095543,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "50",
-      "attributes": {
-        "label": "Historiografies of Classical Sculpture",
-        "x": -4706.459,
-        "y": -240.92407,
-        "z": 0.008130073,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "51",
-      "attributes": {
-        "label": "3D annotation of meshes",
-        "x": -4619.5454,
-        "y": 277.87958,
-        "z": 0.0026982669,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "52",
-      "attributes": {
-        "label": "Digitale Rekonstruktion antiker Skulptur",
-        "x": -4606.848,
-        "y": 578.829,
-        "z": 0.0040755337,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "53",
-      "attributes": {
-        "label": "Antandros",
-        "x": -4294.928,
-        "y": 1904.5588,
-        "z": 0.009106843,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "54",
-      "attributes": {
-        "label": "Kedreai",
-        "x": -4277.3755,
-        "y": 2468.1484,
-        "z": 6.7245244E-4,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "55",
-      "attributes": {
-        "label": "Lehrsammlung",
-        "x": -4299.1387,
-        "y": 1340.8657,
-        "z": 0.0028210317,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "56",
-      "attributes": {
-        "label": "Befestigungsanlagen in Karien",
-        "x": -4336.3066,
-        "y": 1641.4341,
-        "z": 0.0071693785,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "57",
-      "attributes": {
-        "label": "ARC3D",
-        "x": -4497.7173,
-        "y": 1079.5101,
-        "z": 0.0062819812,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "58",
-      "attributes": {
-        "label": "Kulturlandschaftsgenese östl. civitas treverorum",
-        "x": -4510.3364,
-        "y": 789.3682,
-        "z": 0.0026746716,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "63",
-      "attributes": {
-        "label": "Nachlass Mortillet",
-        "x": 582.2594,
-        "y": 2352.6938,
-        "z": 0.001866244,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "67",
-      "attributes": {
-        "label": "Taskforce Geophysical Survey",
-        "x": -1132.1929,
-        "y": 2940.9077,
-        "z": 0.004056013,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "68",
-      "attributes": {
-        "label": "ChroMa (Chronology of Magdalenian sites)",
-        "x": 1297.9562,
-        "y": 1826.7195,
-        "z": 0.0011046064,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "69",
-      "attributes": {
-        "label": "Mensch \u0026 Umwelt",
-        "x": -110.650116,
-        "y": 2575.3943,
-        "z": 0.0086515425,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "70",
-      "attributes": {
-        "label": "Celtic Gold",
-        "x": 1044.2836,
-        "y": 2039.7244,
-        "z": 0.00743784,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "71",
-      "attributes": {
-        "label": "Roman Fort of Hermeskeil",
-        "x": 228.5015,
-        "y": 2471.5598,
-        "z": 2.4054707E-4,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "72",
-      "attributes": {
-        "label": "Inwertsetzung Monumentalgrabhügel Oberlöstern",
-        "x": -505.24518,
-        "y": 2708.5522,
-        "z": 0.0073487815,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "73",
-      "attributes": {
-        "label": "Coral Trade",
-        "x": 811.28516,
-        "y": 2156.7776,
-        "z": 0.0026701216,
-        "size": 72.0,
-        "color": "#8e7cc3",
-        "rang": "null",
-        "role": "Project"
-      }
-    },
-    {
-      "key": "3",
-      "attributes": {
-        "label": "Geophysical Survey",
-        "x": -1166.7249,
-        "y": 1496.0507,
-        "z": 0.009997916,
-        "size": 40.0,
-        "color": "#a2beef",
-        "rang": 3.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "4",
-      "attributes": {
-        "label": "Remote Sensing \u0026 Aerial Photogrammetry",
-        "x": -454.6521,
-        "y": -667.9728,
-        "z": 0.007263082,
-        "size": 40.0,
-        "color": "#a2beef",
-        "rang": 3.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "5",
-      "attributes": {
-        "label": "Terrestrial Survey \u0026 3D Scanning",
-        "x": -2247.1426,
-        "y": 837.8313,
-        "z": 0.009985107,
-        "size": 40.0,
-        "color": "#a2beef",
-        "rang": 3.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "7",
-      "attributes": {
-        "label": "3D Digitization (Object)",
-        "x": -405.8806,
-        "y": -653.2877,
-        "z": 0.0063335476,
-        "size": 40.0,
-        "color": "#a2beef",
-        "rang": 3.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "8",
-      "attributes": {
-        "label": "Imaging Techniques (2D/2.5D)",
-        "x": -472.14404,
-        "y": -639.3284,
-        "z": 3.399481E-4,
-        "size": 40.0,
-        "color": "#a2beef",
-        "rang": 3.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "9",
-      "attributes": {
-        "label": "Material Analysis",
-        "x": -487.2375,
-        "y": -641.25714,
-        "z": 8.4286404E-4,
-        "size": 40.0,
-        "color": "#a2beef",
-        "rang": 3.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "12",
-      "attributes": {
-        "label": "Motion Capture",
-        "x": -447.14,
-        "y": -614.76105,
-        "z": 0.0011016,
-        "size": 40.0,
-        "color": "#a2beef",
-        "rang": 3.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "19",
-      "attributes": {
-        "label": "Visibility \u0026 Path Analysis",
-        "x": -960.82135,
-        "y": 1323.0365,
-        "z": 0.007997851,
-        "size": 40.0,
-        "color": "#a2beef",
-        "rang": 3.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "20",
-      "attributes": {
-        "label": "Proximity \u0026 Density Analysis",
-        "x": 1104.0043,
-        "y": -1819.2625,
-        "z": 0.0013506245,
-        "size": 40.0,
-        "color": "#a2beef",
-        "rang": 3.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "22",
-      "attributes": {
-        "label": "Predictive Modelling \u0026 Machine Learning",
-        "x": 58.91077,
-        "y": 961.9587,
-        "z": 4.487632E-4,
-        "size": 40.0,
-        "color": "#a2beef",
-        "rang": 3.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "25",
-      "attributes": {
-        "label": "Bayesian Modelling",
-        "x": 1070.8983,
-        "y": -1738.8966,
-        "z": 0.0012705568,
-        "size": 40.0,
-        "color": "#a2beef",
-        "rang": 3.0,
-        "role": "Method"
-      }
-    },
-    {
-      "key": "27",
-      "attributes": {
-        "label": "Agent-Based Modelling (ABM)",
-        "x": 998.3785,
-        "y": -1750.7546,
-        "z": 0.0038817734,
-        "size": 40.0,
-        "color": "#a2beef",
-        "rang": 3.0,
-        "role": "Method"
-      }
+  colors: {
+    'Method': '#4a86e8',
+    'Project': '#8e7cc3',
+    'Person': '#e06666',
+    'Institution': '#f6b26b',
+    'Application Field': '#6aa84f',
+    'Teaching': '#45818e'
+  }
+};
+
+// State
+let networkData = null;
+let externalLinks = {};
+let svg = null;
+let viewport = null;
+let nodesGroup = null;
+let edgesGroup = null;
+
+// Zoom State
+let zoomState = {
+  scale: 0.1, // Initial zoom level (will be calculated)
+  panning: false,
+  pointX: 0,
+  pointY: 0,
+  startX: 0,
+  startY: 0,
+  viewX: 0,
+  viewY: 0
+};
+
+// Initialize
+async function init() {
+  try {
+    // Load data
+    const [networkResponse, linksResponse] = await Promise.all([
+      fetch(CONFIG.dataUrl),
+      fetch(CONFIG.linksUrl).catch(() => ({ json: () => ({}) }))
+    ]);
+
+    networkData = await networkResponse.json();
+    externalLinks = await linksResponse.json();
+
+    // 1. Prepare Data (Use Gephi Coordinates)
+    processGephiLayout();
+
+    // 2. Setup SVG & Viewport
+    setupSVG();
+
+    // 3. Render
+    renderNetwork();
+
+    // 4. Setup Interactions (Zoom, Pan, Click)
+    setupInteractions();
+    setupControls();
+
+    // 5. Fit to screen
+    fitToScreen();
+
+    document.getElementById('loading').style.display = 'none';
+
+  } catch (error) {
+    console.error('Error initializing network:', error);
+    alert('Failed to load network data. Please check console.');
+  }
+}
+
+// Ensure nodes use the X/Y provided by Gephi (Force Driven)
+function processGephiLayout() {
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+
+    networkData.nodes.forEach(node => {
+        // Gephi exports usually have x, y, z. We use x and y.
+        // Invert Y because SVG y-axis is down, Gephi implies cartesian
+        node.x = node.attributes.x * CONFIG.scaleFactor;
+        node.y = -(node.attributes.y * CONFIG.scaleFactor);
+
+        // Track bounds
+        if (node.x < minX) minX = node.x;
+        if (node.x > maxX) maxX = node.x;
+        if (node.y < minY) minY = node.y;
+        if (node.y > maxY) maxY = node.y;
+    });
+
+    // Store bounds for auto-zoom
+    networkData.bounds = { minX, maxX, minY, maxY, width: maxX - minX, height: maxY - minY };
+}
+
+function setupSVG() {
+  svg = document.getElementById('network-svg');
+  viewport = document.getElementById('viewport');
+  edgesGroup = document.getElementById('edges-group');
+  nodesGroup = document.getElementById('nodes-group');
+}
+
+function buildHierarchy() {
+  const hierarchy = {};
+  networkData.edges.forEach(edge => {
+    if (edge.attributes?.relation === 'has_subcategory') {
+      if (!hierarchy[edge.source]) hierarchy[edge.source] = [];
+      hierarchy[edge.source].push(edge.target);
     }
-  ],
-  "edges": [
-    {
-      "key": "141",
-      "source": "1",
-      "target": "2",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "142",
-      "source": "1",
-      "target": "6",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "143",
-      "source": "1",
-      "target": "10",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "144",
-      "source": "1",
-      "target": "13",
-      "attributes": {
-        "label": "is_related_to",
-        "color": "#c0c0c0",
-        "weight": 1.0,
-        "relation": "is_related_to"
-      }
-    },
-    {
-      "key": "145",
-      "source": "1",
-      "target": "17",
-      "attributes": {
-        "label": "is_related_to",
-        "color": "#c0c0c0",
-        "weight": 1.0,
-        "relation": "is_related_to"
-      }
-    },
-    {
-      "key": "146",
-      "source": "1",
-      "target": "28",
-      "attributes": {
-        "label": "is_related_to",
-        "color": "#c0c0c0",
-        "weight": 1.0,
-        "relation": "is_related_to"
-      }
-    },
-    {
-      "key": "147",
-      "source": "1",
-      "target": "33",
-      "attributes": {
-        "label": "is_related_to",
-        "color": "#c0c0c0",
-        "weight": 1.0,
-        "relation": "is_related_to"
-      }
-    },
-    {
-      "key": "148",
-      "source": "2",
-      "target": "3",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "149",
-      "source": "2",
-      "target": "4",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "150",
-      "source": "2",
-      "target": "5",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "151",
-      "source": "6",
-      "target": "7",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "152",
-      "source": "6",
-      "target": "8",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "153",
-      "source": "6",
-      "target": "9",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "321",
-      "source": "17",
-      "target": "65",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "155",
-      "source": "10",
-      "target": "12",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "156",
-      "source": "13",
-      "target": "14",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "157",
-      "source": "13",
-      "target": "15",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "158",
-      "source": "13",
-      "target": "16",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "159",
-      "source": "17",
-      "target": "18",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "160",
-      "source": "17",
-      "target": "21",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "161",
-      "source": "17",
-      "target": "26",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "162",
-      "source": "18",
-      "target": "19",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "163",
-      "source": "18",
-      "target": "20",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "164",
-      "source": "21",
-      "target": "22",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "326",
-      "source": "7",
-      "target": "28",
-      "undirected": true,
-      "attributes": {
-        "label": "is_related_to",
-        "color": "#808080",
-        "weight": 1.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "324",
-      "source": "7",
-      "target": "29",
-      "undirected": true,
-      "attributes": {
-        "label": "is_related_to",
-        "color": "#808080",
-        "weight": 1.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "325",
-      "source": "7",
-      "target": "28",
-      "undirected": true,
-      "attributes": {
-        "label": "is_related_to",
-        "color": "#808080",
-        "weight": 1.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "168",
-      "source": "26",
-      "target": "27",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "169",
-      "source": "28",
-      "target": "29",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "170",
-      "source": "28",
-      "target": "30",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "171",
-      "source": "28",
-      "target": "31",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "172",
-      "source": "28",
-      "target": "32",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "173",
-      "source": "33",
-      "target": "34",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "174",
-      "source": "33",
-      "target": "35",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "has_subcategory"
-      }
-    },
-    {
-      "key": "175",
-      "source": "40",
-      "target": "49",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "176",
-      "source": "40",
-      "target": "50",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "177",
-      "source": "40",
-      "target": "51",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "178",
-      "source": "40",
-      "target": "52",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "179",
-      "source": "41",
-      "target": "53",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "180",
-      "source": "41",
-      "target": "54",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "181",
-      "source": "41",
-      "target": "55",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "182",
-      "source": "41",
-      "target": "56",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "183",
-      "source": "42",
-      "target": "52",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "184",
-      "source": "42",
-      "target": "58",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "185",
-      "source": "42",
-      "target": "57",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "186",
-      "source": "43",
-      "target": "53",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "187",
-      "source": "43",
-      "target": "54",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "188",
-      "source": "49",
-      "target": "7",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "189",
-      "source": "49",
-      "target": "29",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "190",
-      "source": "50",
-      "target": "34",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "191",
-      "source": "51",
-      "target": "14",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "192",
-      "source": "53",
-      "target": "4",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "193",
-      "source": "53",
-      "target": "5",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "194",
-      "source": "53",
-      "target": "31",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "195",
-      "source": "54",
-      "target": "4",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "196",
-      "source": "54",
-      "target": "5",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "197",
-      "source": "54",
-      "target": "31",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "198",
-      "source": "55",
-      "target": "7",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "199",
-      "source": "55",
-      "target": "29",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "200",
-      "source": "55",
-      "target": "8",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "201",
-      "source": "55",
-      "target": "57",
-      "attributes": {
-        "label": "provides_data_for",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "provides_data_for"
-      }
-    },
-    {
-      "key": "202",
-      "source": "56",
-      "target": "4",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "203",
-      "source": "56",
-      "target": "5",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "204",
-      "source": "56",
-      "target": "31",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "205",
-      "source": "56",
-      "target": "22",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "206",
-      "source": "57",
-      "target": "29",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "207",
-      "source": "57",
-      "target": "30",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "208",
-      "source": "57",
-      "target": "14",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "209",
-      "source": "52",
-      "target": "29",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "210",
-      "source": "52",
-      "target": "12",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "211",
-      "source": "58",
-      "target": "14",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "212",
-      "source": "58",
-      "target": "31",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "213",
-      "source": "58",
-      "target": "19",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "214",
-      "source": "58",
-      "target": "20",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "215",
-      "source": "58",
-      "target": "23",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "261",
-      "source": "63",
-      "target": "16",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "260",
-      "source": "63",
-      "target": "15",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "259",
-      "source": "45",
-      "target": "63",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "256",
-      "source": "48",
-      "target": "62",
-      "attributes": {
-        "label": "affiliated_with",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "affiliated_with"
-      }
-    },
-    {
-      "key": "220",
-      "source": "44",
-      "target": "59",
-      "attributes": {
-        "label": "affiliated_with",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "affiliated_with"
-      }
-    },
-    {
-      "key": "221",
-      "source": "45",
-      "target": "59",
-      "attributes": {
-        "label": "affiliated_with",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "affiliated_with"
-      }
-    },
-    {
-      "key": "222",
-      "source": "46",
-      "target": "59",
-      "attributes": {
-        "label": "affiliated_with",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "affiliated_with"
-      }
-    },
-    {
-      "key": "255",
-      "source": "47",
-      "target": "62",
-      "attributes": {
-        "label": "affiliated_with",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "affiliated_with"
-      }
-    },
-    {
-      "key": "224",
-      "source": "48",
-      "target": "59",
-      "attributes": {
-        "label": "teaches_at",
-        "color": "#c0c0c0",
-        "weight": 1.0,
-        "relation": "teaches_at"
-      }
-    },
-    {
-      "key": "225",
-      "source": "58",
-      "target": "36",
-      "attributes": {
-        "label": "belongs_to_field",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "belongs_to_field"
-      }
-    },
-    {
-      "key": "226",
-      "source": "53",
-      "target": "36",
-      "attributes": {
-        "label": "belongs_to_field",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "belongs_to_field"
-      }
-    },
-    {
-      "key": "227",
-      "source": "49",
-      "target": "38",
-      "attributes": {
-        "label": "belongs_to_field",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "belongs_to_field"
-      }
-    },
-    {
-      "key": "228",
-      "source": "55",
-      "target": "60",
-      "attributes": {
-        "label": "is_part_of_teaching",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "is_part_of_teaching"
-      }
-    },
-    {
-      "key": "229",
-      "source": "7",
-      "target": "60",
-      "attributes": {
-        "label": "is_taught_in",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "is_taught_in"
-      }
-    },
-    {
-      "key": "230",
-      "source": "18",
-      "target": "60",
-      "attributes": {
-        "label": "is_taught_in",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "is_taught_in"
-      }
-    },
-    {
-      "key": "231",
-      "source": "29",
-      "target": "60",
-      "attributes": {
-        "label": "is_taught_in",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "is_taught_in"
-      }
-    },
-    {
-      "key": "258",
-      "source": "44",
-      "target": "63",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "257",
-      "source": "47",
-      "target": "59",
-      "attributes": {
-        "label": "teaches_at",
-        "color": "#c0c0c0",
-        "weight": 1.0,
-        "relation": "teaches_at"
-      }
-    },
-    {
-      "key": "239",
-      "source": "56",
-      "target": "37",
-      "attributes": {
-        "label": "belongs_to_field",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "belongs_to_field"
-      }
-    },
-    {
-      "key": "240",
-      "source": "37",
-      "target": "5",
-      "attributes": {
-        "label": "typically_uses",
-        "color": "#c0c0c0",
-        "weight": 1.0,
-        "relation": "typically_uses"
-      }
-    },
-    {
-      "key": "241",
-      "source": "37",
-      "target": "29",
-      "attributes": {
-        "label": "typically_uses",
-        "color": "#c0c0c0",
-        "weight": 1.0,
-        "relation": "typically_uses"
-      }
-    },
-    {
-      "key": "242",
-      "source": "37",
-      "target": "9",
-      "attributes": {
-        "label": "typically_uses",
-        "color": "#c0c0c0",
-        "weight": 1.0,
-        "relation": "typically_uses"
-      }
-    },
-    {
-      "key": "243",
-      "source": "37",
-      "target": "60",
-      "attributes": {
-        "label": "is_taught_in",
-        "color": "#c0c0c0",
-        "weight": 1.0,
-        "relation": "is_taught_in"
-      }
-    },
-    {
-      "key": "244",
-      "source": "36",
-      "target": "39",
-      "attributes": {
-        "label": "is_field_within",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "is_field_within"
-      }
-    },
-    {
-      "key": "245",
-      "source": "37",
-      "target": "39",
-      "attributes": {
-        "label": "is_field_within",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "is_field_within"
-      }
-    },
-    {
-      "key": "246",
-      "source": "38",
-      "target": "39",
-      "attributes": {
-        "label": "is_field_within",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "is_field_within"
-      }
-    },
-    {
-      "key": "247",
-      "source": "51",
-      "target": "39",
-      "attributes": {
-        "label": "belongs_to_field",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "belongs_to_field"
-      }
-    },
-    {
-      "key": "248",
-      "source": "57",
-      "target": "39",
-      "attributes": {
-        "label": "belongs_to_field",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "belongs_to_field"
-      }
-    },
-    {
-      "key": "249",
-      "source": "39",
-      "target": "32",
-      "attributes": {
-        "label": "strongly_relies_on",
-        "color": "#c0c0c0",
-        "weight": 1.0,
-        "relation": "strongly_relies_on"
-      }
-    },
-    {
-      "key": "262",
-      "source": "63",
-      "target": "23",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "323",
-      "source": "17",
-      "target": "23",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "327",
-      "source": "8",
-      "target": "28",
-      "undirected": true,
-      "attributes": {
-        "color": "#808080",
-        "weight": 1.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "322",
-      "source": "21",
-      "target": "25",
-      "attributes": {
-        "label": "has_subcategory",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "266",
-      "source": "63",
-      "target": "65",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "267",
-      "source": "67",
-      "target": "3",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "268",
-      "source": "44",
-      "target": "67",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "269",
-      "source": "45",
-      "target": "67",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "270",
-      "source": "46",
-      "target": "67",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "271",
-      "source": "47",
-      "target": "67",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "272",
-      "source": "48",
-      "target": "67",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "273",
-      "source": "44",
-      "target": "68",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "274",
-      "source": "68",
-      "target": "25",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "275",
-      "source": "45",
-      "target": "69",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "276",
-      "source": "46",
-      "target": "69",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "277",
-      "source": "69",
-      "target": "36",
-      "attributes": {
-        "label": "belongs_to_field",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "belongs_to_field"
-      }
-    },
-    {
-      "key": "278",
-      "source": "40",
-      "target": "61",
-      "attributes": {
-        "label": "affiliated_with",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "affiliated_with"
-      }
-    },
-    {
-      "key": "279",
-      "source": "41",
-      "target": "61",
-      "attributes": {
-        "label": "affiliated_with",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "affiliated_with"
-      }
-    },
-    {
-      "key": "280",
-      "source": "42",
-      "target": "61",
-      "attributes": {
-        "label": "affiliated_with",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "affiliated_with"
-      }
-    },
-    {
-      "key": "281",
-      "source": "43",
-      "target": "61",
-      "attributes": {
-        "label": "affiliated_with",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "affiliated_with"
-      }
-    },
-    {
-      "key": "282",
-      "source": "23",
-      "target": "60",
-      "attributes": {
-        "label": "is_taught_in",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "is_taught_in"
-      }
-    },
-    {
-      "key": "283",
-      "source": "13",
-      "target": "60",
-      "attributes": {
-        "label": "is_taught_in",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "is_taught_in"
-      }
-    },
-    {
-      "key": "284",
-      "source": "44",
-      "target": "70",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "285",
-      "source": "70",
-      "target": "9",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "286",
-      "source": "45",
-      "target": "71",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "287",
-      "source": "46",
-      "target": "71",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "288",
-      "source": "71",
-      "target": "3",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "289",
-      "source": "71",
-      "target": "4",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "290",
-      "source": "71",
-      "target": "6",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "291",
-      "source": "71",
-      "target": "15",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "292",
-      "source": "71",
-      "target": "36",
-      "attributes": {
-        "label": "belongs_to_field",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "293",
-      "source": "70",
-      "target": "23",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "294",
-      "source": "70",
-      "target": "15",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "295",
-      "source": "70",
-      "target": "21",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "utilizes"
-      }
-    },
-    {
-      "key": "296",
-      "source": "67",
-      "target": "18",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "297",
-      "source": "67",
-      "target": "4",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "298",
-      "source": "69",
-      "target": "4",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "299",
-      "source": "69",
-      "target": "19",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "300",
-      "source": "71",
-      "target": "19",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "301",
-      "source": "71",
-      "target": "20",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "302",
-      "source": "71",
-      "target": "9",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "303",
-      "source": "72",
-      "target": "37",
-      "attributes": {
-        "label": "belongs_to_field",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "304",
-      "source": "72",
-      "target": "29",
-      "attributes": {
-        "label": "utilizes",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "305",
-      "source": "45",
-      "target": "72",
-      "attributes": {
-        "label": "member_of",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "306",
-      "source": "46",
-      "target": "72",
-      "attributes": {
-        "label": "member_of",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "307",
-      "source": "70",
-      "target": "16",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "308",
-      "source": "44",
-      "target": "73",
-      "attributes": {
-        "label": "member_of",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "309",
-      "source": "73",
-      "target": "18",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "310",
-      "source": "73",
-      "target": "23",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "311",
-      "source": "73",
-      "target": "9",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "312",
-      "source": "73",
-      "target": "19",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "313",
-      "source": "73",
-      "target": "20",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "314",
-      "source": "67",
-      "target": "2",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "315",
-      "source": "47",
-      "target": "11",
-      "attributes": {
-        "label": "member_of",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "316",
-      "source": "48",
-      "target": "11",
-      "attributes": {
-        "label": "member_of",
-        "weight": 2.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "317",
-      "source": "11",
-      "target": "32",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 1.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "318",
-      "source": "72",
-      "target": "28",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 1.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "319",
-      "source": "11",
-      "target": "28",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 1.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "320",
-      "source": "11",
-      "target": "10",
-      "attributes": {
-        "label": "utilizes",
-        "color": "#808080",
-        "weight": 1.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "328",
-      "source": "8",
-      "target": "2",
-      "undirected": true,
-      "attributes": {
-        "color": "#808080",
-        "weight": 1.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "329",
-      "source": "31",
-      "target": "2",
-      "undirected": true,
-      "attributes": {
-        "color": "#808080",
-        "weight": 1.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "330",
-      "source": "2",
-      "target": "18",
-      "undirected": true,
-      "attributes": {
-        "color": "#808080",
-        "weight": 1.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "331",
-      "source": "65",
-      "target": "13",
-      "attributes": {
-        "color": "#808080",
-        "weight": 1.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "332",
-      "source": "65",
-      "target": "21",
-      "attributes": {
-        "color": "#808080",
-        "weight": 1.0,
-        "relation": "null"
-      }
-    },
-    {
-      "key": "333",
-      "source": "65",
-      "target": "26",
-      "attributes": {
-        "color": "#808080",
-        "weight": 1.0,
-        "relation": "null"
-      }
+  });
+  return hierarchy;
+}
+
+function renderNetwork() {
+  const hierarchy = buildHierarchy();
+
+  // -- Edges --
+  networkData.edges.forEach(edge => {
+    const sourceNode = networkData.nodes.find(n => n.key === edge.source);
+    const targetNode = networkData.nodes.find(n => n.key === edge.target);
+
+    if (!sourceNode || !targetNode) return;
+
+    const isHierarchy = edge.attributes?.relation === 'has_subcategory';
+
+    // Create Line
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', sourceNode.x);
+    line.setAttribute('y1', sourceNode.y);
+    line.setAttribute('x2', targetNode.x);
+    line.setAttribute('y2', targetNode.y);
+    line.classList.add('edge');
+    if (isHierarchy) line.classList.add('hierarchy');
+
+    line.setAttribute('data-source', edge.source);
+    line.setAttribute('data-target', edge.target);
+
+    // Initial visibility check
+    if (isHidden(sourceNode) || isHidden(targetNode)) {
+        line.classList.add('hidden');
     }
-  ]
+
+    edgesGroup.appendChild(line);
+  });
+
+  // -- Nodes --
+  networkData.nodes.forEach(node => {
+    const role = node.attributes.role;
+    const rang = parseFloat(node.attributes.rang || 0);
+    const isMethod = role === 'Method';
+
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.classList.add('node');
+    g.setAttribute('data-id', node.key);
+    g.setAttribute('data-role', role);
+    g.setAttribute('data-rang', rang);
+
+    // Apply hierarchy class
+    if (hierarchy[node.key]) g.classList.add('has-children');
+
+    // Initial hidden state for sub-methods
+    if (isHidden(node)) {
+        g.classList.add('hidden');
+    }
+
+    if (isMethod && rang === 1) g.classList.add('method-rank-1');
+
+    // Radius & Font Size based on rank/type
+    let r = CONFIG.nodeRadius.other;
+    let fs = CONFIG.fontSize.other;
+
+    if (role === 'Method') {
+        if (rang === 1) { r = CONFIG.nodeRadius.method_rank1; fs = CONFIG.fontSize.method_rank1; }
+        else if (rang === 2) { r = CONFIG.nodeRadius.method_rank2; fs = CONFIG.fontSize.method_rank2; }
+        else if (rang === 3) { r = CONFIG.nodeRadius.method_rank3; fs = CONFIG.fontSize.method_rank3; }
+    }
+
+    // Circle
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.classList.add('node-circle');
+    circle.setAttribute('cx', node.x);
+    circle.setAttribute('cy', node.y);
+    circle.setAttribute('r', r);
+    circle.setAttribute('fill', CONFIG.colors[role] || '#666');
+
+    // Label
+    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    text.classList.add('node-label');
+    text.setAttribute('x', node.x);
+    text.setAttribute('y', node.y + r + fs); // Below the node
+    text.setAttribute('font-size', fs);
+    text.textContent = node.attributes.label; // Simple label, no wrapping for performance currently
+
+    g.appendChild(circle);
+    g.appendChild(text);
+
+    // Event
+    g.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent drag start on container
+        handleNodeClick(node, hierarchy);
+    });
+
+    nodesGroup.appendChild(g);
+  });
+}
+
+function isHidden(node) {
+    // Hide Methods rank 2 and 3 initially
+    return node.attributes.role === 'Method' && parseFloat(node.attributes.rang) > 1;
+}
+
+// --- Interaction Logic ---
+
+function handleNodeClick(node, hierarchy) {
+    const role = node.attributes.role;
+    const children = hierarchy[node.key];
+
+    if (role === 'Method' && children && children.length > 0) {
+        toggleChildren(node.key, children, hierarchy);
+    } else {
+        const link = getNodeLink(node);
+        if (link) window.open(link, '_blank');
+    }
+}
+
+function toggleChildren(parentKey, childKeys, hierarchy) {
+    // Check state of first child to determine toggle direction
+    const firstChildEl = document.querySelector(`[data-id="${childKeys[0]}"]`);
+    const isVisible = firstChildEl && !firstChildEl.classList.contains('hidden');
+
+    if (isVisible) {
+        // Collapse: Hide children recursively
+        hideChildrenRecursive(childKeys, hierarchy);
+    } else {
+        // Expand: Show immediate children
+        childKeys.forEach(key => {
+            const el = document.querySelector(`[data-id="${key}"]`);
+            if (el) {
+                el.classList.remove('hidden');
+                // Ensure the node is visible in the filtered set if the checkbox is checked
+                const role = el.getAttribute('data-role');
+                const checkbox = document.querySelector(`input[data-role="${role}"]`);
+                if (checkbox && !checkbox.checked) el.classList.add('hidden'); // Keep hidden if filter is off
+            }
+        });
+    }
+    updateEdgeVisibility();
+}
+
+function hideChildrenRecursive(keys, hierarchy) {
+    keys.forEach(key => {
+        const el = document.querySelector(`[data-id="${key}"]`);
+        if (el) {
+            el.classList.add('hidden');
+            // Check if this child has children of its own
+            if (hierarchy[key]) {
+                hideChildrenRecursive(hierarchy[key], hierarchy);
+            }
+        }
+    });
+}
+
+function updateEdgeVisibility() {
+    // An edge is visible only if BOTH source and target are not hidden
+    const edges = document.querySelectorAll('.edge');
+    edges.forEach(edge => {
+        const sourceId = edge.getAttribute('data-source');
+        const targetId = edge.getAttribute('data-target');
+
+        const sEl = document.querySelector(`.node[data-id="${sourceId}"]`);
+        const tEl = document.querySelector(`.node[data-id="${targetId}"]`);
+
+        if (!sEl || !tEl) return;
+
+        const sHidden = sEl.classList.contains('hidden');
+        const tHidden = tEl.classList.contains('hidden');
+
+        if (sHidden || tHidden) {
+            edge.classList.add('hidden');
+        } else {
+            edge.classList.remove('hidden');
+        }
+    });
+}
+
+function getNodeLink(node) {
+    if (externalLinks[node.attributes.label]) return externalLinks[node.attributes.label];
+    if (node.attributes.role === 'Project') {
+        const slug = node.attributes.label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return `projects/${slug}.html`;
+    }
+    return null;
+}
+
+// --- Zoom & Pan Logic (Custom Implementation) ---
+
+function setupInteractions() {
+    const container = document.getElementById('network-container');
+
+    // Pan
+    container.addEventListener('mousedown', (e) => {
+        zoomState.panning = true;
+        zoomState.startX = e.clientX - zoomState.viewX;
+        zoomState.startY = e.clientY - zoomState.viewY;
+        container.style.cursor = 'grabbing';
+    });
+
+    window.addEventListener('mouseup', () => {
+        zoomState.panning = false;
+        container.style.cursor = 'grab';
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        if (!zoomState.panning) return;
+        e.preventDefault();
+        zoomState.viewX = e.clientX - zoomState.startX;
+        zoomState.viewY = e.clientY - zoomState.startY;
+        updateTransform();
+    });
+
+    // Zoom (Wheel)
+    container.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const xs = (e.clientX - container.getBoundingClientRect().left - zoomState.viewX) / zoomState.scale;
+        const ys = (e.clientY - container.getBoundingClientRect().top - zoomState.viewY) / zoomState.scale;
+
+        const delta = -Math.sign(e.deltaY) * 0.1;
+        let newScale = zoomState.scale * (1 + delta);
+        newScale = Math.max(0.01, Math.min(newScale, 5)); // Limits
+
+        zoomState.viewX -= xs * (newScale - zoomState.scale);
+        zoomState.viewY -= ys * (newScale - zoomState.scale);
+        zoomState.scale = newScale;
+
+        updateTransform();
+    });
+
+    // Zoom Buttons
+    document.getElementById('zoom-in').onclick = () => zoomBy(1.2);
+    document.getElementById('zoom-out').onclick = () => zoomBy(0.8);
+    document.getElementById('zoom-reset').onclick = fitToScreen;
+}
+
+function zoomBy(factor) {
+    const container = document.getElementById('network-container');
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+
+    // Zoom towards center
+    const xs = (w/2 - zoomState.viewX) / zoomState.scale;
+    const ys = (h/2 - zoomState.viewY) / zoomState.scale;
+
+    let newScale = zoomState.scale * factor;
+    zoomState.viewX -= xs * (newScale - zoomState.scale);
+    zoomState.viewY -= ys * (newScale - zoomState.scale);
+    zoomState.scale = newScale;
+    updateTransform();
+}
+
+function updateTransform() {
+    viewport.setAttribute('transform', `translate(${zoomState.viewX},${zoomState.viewY}) scale(${zoomState.scale})`);
+}
+
+function fitToScreen() {
+    const b = networkData.bounds;
+    const container = document.getElementById('network-container');
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+
+    // Add padding
+    const padding = 50;
+    const availableW = w - (padding * 2);
+    const availableH = h - (padding * 2);
+
+    // Calculate scale to fit
+    const scaleX = availableW / b.width;
+    const scaleY = availableH / b.height;
+    const scale = Math.min(scaleX, scaleY); // Fit entirely
+
+    // Center it
+    const centerX = b.minX + b.width / 2;
+    const centerY = b.minY + b.height / 2;
+
+    zoomState.scale = scale;
+    zoomState.viewX = (w / 2) - (centerX * scale);
+    zoomState.viewY = (h / 2) - (centerY * scale);
+
+    updateTransform();
+}
+
+// Setup Filters
+function setupControls() {
+    document.querySelectorAll('#controls input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+            const role = cb.getAttribute('data-role');
+            const nodes = document.querySelectorAll(`.node[data-role="${role}"]`);
+
+            nodes.forEach(node => {
+                // Respect hierarchy logic for Methods:
+                // Don't unhide rank 2/3 methods just because filter changed, unless parent is expanded.
+                // For simplicity here: Filter acts as master toggle.
+                const rang = parseFloat(node.getAttribute('data-rang'));
+                if (role === 'Method' && rang > 1) {
+                    // Logic handled by expansion, but we force hide if unchecked
+                    if (!cb.checked) node.classList.add('hidden');
+                    // If checked, we don't automatically show sub-methods (keep collapsed state)
+                } else {
+                    if (cb.checked) node.classList.remove('hidden');
+                    else node.classList.add('hidden');
+                }
+            });
+            updateEdgeVisibility();
+        });
+    });
+}
+
+// Start
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
 }
