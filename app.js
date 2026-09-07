@@ -7,6 +7,7 @@ const translations = {
         nav_home: 'Start',
         nav_projects: 'Projekte',
         nav_people: 'Team',
+        nav_competencies: 'Kompetenzen',
         nav_methods: 'Explorer',
         nav_teaching: 'Lehre',
         footer_claim: 'Digitale Archäologie vernetzt Forschung, Technologie und kulturelles Erbe.',
@@ -48,6 +49,8 @@ const translations = {
         filter_spatial: 'Raum & Landschaft',
         filter_data: 'Daten & KI',
         filter_material: 'Material & Objekte',
+        filter_institution: 'Institution',
+        filter_all_institutions: 'Alle Institutionen',
 
         people_kicker: 'Expertise-Landschaft',
         page_people: 'Menschen hinter SaCeDA',
@@ -55,6 +58,14 @@ const translations = {
         role_speaker: 'Sprecherin',
         role_vice: 'Stellvertretende Sprecher:in',
         profile: 'Profil öffnen ↗',
+
+        competencies_kicker: 'Expertise im Verbund',
+        page_competencies: 'Kompetenzen',
+        intro_competencies: 'Die Kompetenzfelder von SaCeDA verbinden archäologische Fragestellungen mit digitalen Methoden. Wählen Sie ein Feld, um die Erläuterung sowie die zugehörigen Personen und Projekte zu entdecken.',
+        competence_people: 'Verbundene Personen',
+        competence_projects: 'Passende Projekte',
+        competence_no_people: 'Derzeit keine direkte Personenzuordnung im Netzwerk.',
+        competence_no_projects: 'Derzeit kein direkt verknüpftes Projekt mit eigener Detailseite.',
 
         methods_kicker: 'Interaktives Forschungsinstrument',
         page_methods: 'Kompetenzen im Netzwerk',
@@ -96,6 +107,7 @@ const translations = {
         nav_home: 'Home',
         nav_projects: 'Projects',
         nav_people: 'Team',
+        nav_competencies: 'Expertise',
         nav_methods: 'Explorer',
         nav_teaching: 'Teaching',
         footer_claim: 'Digital archaeology connects research, technology and cultural heritage.',
@@ -137,6 +149,8 @@ const translations = {
         filter_spatial: 'Space & landscape',
         filter_data: 'Data & AI',
         filter_material: 'Material & objects',
+        filter_institution: 'Institution',
+        filter_all_institutions: 'All institutions',
 
         people_kicker: 'Expertise landscape',
         page_people: 'People behind SaCeDA',
@@ -144,6 +158,14 @@ const translations = {
         role_speaker: 'Spokesperson',
         role_vice: 'Vice spokesperson',
         profile: 'Open profile ↗',
+
+        competencies_kicker: 'Expertise in the network',
+        page_competencies: 'Expertise',
+        intro_competencies: 'SaCeDA’s areas of expertise connect archaeological questions with digital methods. Select an area to discover its explanation and the people and projects associated with it.',
+        competence_people: 'Connected people',
+        competence_projects: 'Related projects',
+        competence_no_people: 'No direct person assignment is currently recorded in the network.',
+        competence_no_projects: 'No directly connected project with its own detail page is currently available.',
 
         methods_kicker: 'Interactive research instrument',
         page_methods: 'Expertise in the network',
@@ -275,7 +297,7 @@ function setupNavigation() {
 function parseHash() {
     const raw = window.location.hash.replace(/^#/, '');
     if (raw.startsWith('project/')) return { page: 'projects', detail: raw.slice(8) };
-    if (['home', 'projects', 'people', 'methods', 'teaching'].includes(raw)) return { page: raw, detail: null };
+    if (['home', 'projects', 'people', 'competencies', 'methods', 'teaching'].includes(raw)) return { page: raw, detail: null };
     return { page: 'home', detail: null };
 }
 
@@ -332,6 +354,7 @@ function renderPage(pageName, detail = null, shouldScroll = true) {
         if (pageName === 'projects' && detail) renderProjectDetail(container, detail);
         else if (pageName === 'projects') renderProjectsList(container);
         else if (pageName === 'people') renderPeople(container);
+        else if (pageName === 'competencies') renderCompetencies(container);
         else if (pageName === 'methods') renderMethods(container);
         else if (pageName === 'teaching') renderTeaching(container);
     }
@@ -758,9 +781,35 @@ function projectFilterDefinitions() {
     ];
 }
 
+function projectInstitutions(project) {
+    const nodes = store.network?.nodes || [];
+    const edges = store.network?.edges || [];
+    const peopleByName = new Map(nodes
+        .filter(node => node.attributes.role === 'Person')
+        .map(node => [node.attributes.label, node]));
+    const institutionsByKey = new Map(nodes
+        .filter(node => node.attributes.role === 'Institution')
+        .map(node => [node.key, node.attributes.label]));
+    const institutionNames = new Set();
+
+    (project.team || []).forEach(member => {
+        const name = typeof member === 'string' ? member : member.name;
+        const person = peopleByName.get(name);
+        if (!person) return;
+        edges.forEach(edge => {
+            const relatedKey = edge.source === person.key ? edge.target : edge.target === person.key ? edge.source : null;
+            const institution = institutionsByKey.get(relatedKey);
+            if (institution) institutionNames.add(institution);
+        });
+    });
+
+    return [...institutionNames].sort((a, b) => a.localeCompare(b, currentLang));
+}
+
 function renderProjectsList(container) {
     const projects = [...(store.projects.projects || [])].sort((a, b) => localized(a.title, a.id).localeCompare(localized(b.title, b.id), currentLang));
     const filters = projectFilterDefinitions();
+    const institutions = [...new Set(projects.flatMap(project => projectInstitutions(project)))].sort((a, b) => a.localeCompare(b, currentLang));
 
     container.innerHTML = `
         <header class="page-header reveal">
@@ -770,8 +819,17 @@ function renderProjectsList(container) {
         </header>
         <div class="project-toolbar reveal">
             <span class="project-count"><strong id="visible-project-count">${projects.length}</strong> ${t('project_count')}</span>
-            <div class="project-filters" role="group" aria-label="Projektfilter">
-                ${filters.map((filter, index) => `<button class="filter-chip${index === 0 ? ' active' : ''}" type="button" data-project-filter="${filter.id}" aria-pressed="${index === 0}">${filter.label}</button>`).join('')}
+            <div class="project-filter-controls">
+                <div class="project-filters" role="group" aria-label="Projektfilter">
+                    ${filters.map((filter, index) => `<button class="filter-chip${index === 0 ? ' active' : ''}" type="button" data-project-filter="${filter.id}" aria-pressed="${index === 0}">${filter.label}</button>`).join('')}
+                </div>
+                <label class="institution-filter">
+                    <span>${t('filter_institution')}</span>
+                    <select id="project-institution-filter">
+                        <option value="">${t('filter_all_institutions')}</option>
+                        ${institutions.map(institution => `<option value="${escapeHtml(institution)}">${escapeHtml(institution)}</option>`).join('')}
+                    </select>
+                </label>
             </div>
         </div>
         <div class="projects-grid" id="projects-grid">
@@ -779,8 +837,9 @@ function renderProjectsList(container) {
                 const title = localized(project.title, project.id);
                 const summary = localized(project.summary, t('missing_summary'));
                 const methodValue = (project.methods || []).join(' ');
+                const institutionValue = projectInstitutions(project).join('|');
                 return `
-                    <article class="project-card reveal" role="button" tabindex="0" data-project-id="${escapeHtml(project.id)}" data-project-methods="${escapeHtml(methodValue)}" aria-label="${escapeHtml(title)}">
+                    <article class="project-card reveal" role="button" tabindex="0" data-project-id="${escapeHtml(project.id)}" data-project-methods="${escapeHtml(methodValue)}" data-project-institutions="${escapeHtml(institutionValue)}" aria-label="${escapeHtml(title)}">
                         <div class="project-media">
                             <img src="${escapeHtml(projectCardImage(project))}" alt="" loading="lazy" data-image-fallback>
                             <span class="project-sequence">PROJECT ${String(index + 1).padStart(2, '0')}</span>
@@ -808,24 +867,35 @@ function renderProjectsList(container) {
     });
     bindImageFallbacks(container);
 
+    let activeMethodFilter = filters[0];
+    const institutionSelect = container.querySelector('#project-institution-filter');
+    const applyProjectFilters = () => {
+        const selectedInstitution = institutionSelect.value;
+        let visible = 0;
+        container.querySelectorAll('.project-card').forEach(card => {
+            const matchesMethod = activeMethodFilter.test(card.dataset.projectMethods || '');
+            const projectInstitutions = (card.dataset.projectInstitutions || '').split('|').filter(Boolean);
+            const matchesInstitution = !selectedInstitution || projectInstitutions.includes(selectedInstitution);
+            const isVisible = matchesMethod && matchesInstitution;
+            card.classList.toggle('is-filtered-out', !isVisible);
+            if (isVisible) visible += 1;
+        });
+        document.getElementById('visible-project-count').textContent = visible;
+        document.getElementById('projects-empty').hidden = visible !== 0;
+    };
+
     container.querySelectorAll('[data-project-filter]').forEach(button => {
         button.addEventListener('click', () => {
-            const definition = filters.find(filter => filter.id === button.dataset.projectFilter);
-            let visible = 0;
-            container.querySelectorAll('.project-card').forEach(card => {
-                const matches = definition.test(card.dataset.projectMethods || '');
-                card.classList.toggle('is-filtered-out', !matches);
-                if (matches) visible += 1;
-            });
+            activeMethodFilter = filters.find(filter => filter.id === button.dataset.projectFilter);
             container.querySelectorAll('[data-project-filter]').forEach(chip => {
                 const isActive = chip === button;
                 chip.classList.toggle('active', isActive);
                 chip.setAttribute('aria-pressed', String(isActive));
             });
-            document.getElementById('visible-project-count').textContent = visible;
-            document.getElementById('projects-empty').hidden = visible !== 0;
+            applyProjectFilters();
         });
     });
+    institutionSelect.addEventListener('change', applyProjectFilters);
 }
 
 function renderProjectDetail(container, projectId) {
@@ -930,7 +1000,10 @@ function renderPeople(container) {
             if (name === 'Simon Matzerath' && institutionName.includes('Landesdenkmalamt')) return 100;
             return 0;
         };
-        members.sort((a, b) => leaderScore(b.attributes.label) - leaderScore(a.attributes.label) || a.attributes.label.localeCompare(b.attributes.label));
+        const lastName = person => person.attributes.label.trim().split(/\s+/).pop();
+        members.sort((a, b) => leaderScore(b.attributes.label) - leaderScore(a.attributes.label)
+            || lastName(a).localeCompare(lastName(b), currentLang)
+            || a.attributes.label.localeCompare(b.attributes.label, currentLang));
         return { institutionName, members };
     }).filter(column => column.members.length);
 
@@ -978,6 +1051,260 @@ function renderPeople(container) {
             fallback.className = 'pc-img';
             fallback.textContent = image.dataset.fallbackInitials;
             image.replaceWith(fallback);
+        });
+    });
+}
+
+const competenceDefinitions = [
+    {
+        id: 'immersive', icon: '◌', networkLabels: ['Immersive Technologies (VR/AR)'],
+        title: { de: 'Immersive Technologien (AR/VR)', en: 'Immersive Technologies (AR/VR)' },
+        text: {
+            de: 'Immersive Technologien wie Augmented Reality (AR) und Virtual Reality (VR) ermöglichen es, archäologische Orte und Objekte digital zu erleben. Sie helfen dabei, vergangene Räume, Bauwerke oder Nutzungsszenarien anschaulich zu rekonstruieren. So unterstützen sie sowohl Forschung als auch Vermittlung archäologischer Inhalte.',
+            en: 'Immersive technologies such as Augmented Reality (AR) and Virtual Reality (VR) allow users to experience archaeological sites and objects digitally. They make it possible to visualize past spaces, buildings, or activities in an intuitive way. This supports both archaeological research and public engagement.'
+        }
+    },
+    {
+        id: '3d', icon: '◇', networkLabels: ['3D Modelling & Reconstruction'],
+        title: { de: '3D-Rekonstruktion / Modellierung', en: '3D Reconstruction / Modelling' },
+        text: {
+            de: '3D-Rekonstruktion und -Modellierung werden genutzt, um archäologische Funde, Befunde oder ganze Landschaften digital nachzubilden. Sie basieren auf Messdaten, Fotos oder Grabungsdokumentationen und machen komplexe Strukturen besser verständlich. Dadurch können Hypothesen überprüft und Ergebnisse anschaulich präsentiert werden.',
+            en: '3D reconstruction and modeling are used to digitally recreate archaeological objects, features, or entire landscapes. They are based on measurement data, photographs, or excavation records and help to better understand complex structures. This allows researchers to test hypotheses and present results clearly.'
+        }
+    },
+    {
+        id: 'rdm', icon: '▤', networkLabels: ['Research Data Management (RDM)'],
+        title: { de: 'Digitales Forschungsdatenmanagement (FDM)', en: 'Digital Research Data Management (RDM)' },
+        text: {
+            de: 'Digitales Forschungsdatenmanagement (FDM) befasst sich mit dem strukturierten Umgang mit digitalen Daten in der archäologischen Forschung. Dazu gehören das Speichern, Dokumentieren, Sichern und langfristige Zugänglichmachen von Forschungsdaten. Gutes FDM sorgt dafür, dass Daten nachvollziehbar, nachnutzbar und dauerhaft verfügbar bleiben.',
+            en: 'Digital Research Data Management (RDM) focuses on the structured handling of digital data in archaeological research. This includes storing, documenting, preserving, and providing long-term access to research data. Good RDM ensures that data remain transparent, reusable, and sustainably available.'
+        }
+    },
+    {
+        id: 'object-material', icon: '◫', networkLabels: ['Object & Material Data Acquisition'],
+        title: { de: 'Objekt- und Materialdatenerfassung', en: 'Object and Material Data Acquisition' },
+        text: {
+            de: 'Die digitale Erfassung von Objekten und Materialien umfasst Verfahren wie 3D-Digitalisierung und bildgebende Dokumentationstechniken. Sie ermöglicht eine detailgetreue Aufnahme archäologischer Funde und schafft die Grundlage für weiterführende Analysen und langfristige Archivierung. Gleichzeitig erlauben die digitalen Ergebnisse eine ortsunabhängige Nachnutzung und den institutionsübergreifenden Austausch.',
+            en: 'Digital object and material data acquisition encompasses methods such as 3D digitization and imaging techniques. It enables detailed recording of archaeological finds and provides the foundation for further analysis and long-term archiving. At the same time, the digital results allow for location-independent reuse and cross-institutional exchange.'
+        }
+    },
+    {
+        id: 'ai', icon: '✦', networkLabels: ['Artificial Intelligence (AI)', 'Predictive Modelling & Machine Learning'],
+        title: { de: 'Künstliche Intelligenz (KI) und Machine Learning', en: 'Artificial Intelligence (AI) and Machine Learning (ML)' },
+        text: {
+            de: 'Künstliche Intelligenz und maschinelles Lernen ermöglichen die automatisierte Analyse großer archäologischer Datenbestände. Sie unterstützen etwa die Erkennung von Mustern, die Klassifikation von Funden oder die Auswertung räumlicher Daten. Dadurch lassen sich Zusammenhänge aufdecken, die mit herkömmlichen Methoden nur schwer erkennbar wären.',
+            en: 'Artificial Intelligence and Machine Learning enable the automated analysis of large archaeological datasets. They support tasks such as pattern recognition, artifact classification, or spatial data analysis. This makes it possible to uncover connections that would be difficult to detect using conventional methods.'
+        }
+    },
+    {
+        id: 'theory', icon: '◐', networkLabels: ['Theory & Reflection', 'Methodological Reflection', 'Theory of Digital Archaeology'],
+        title: { de: 'Theorie und Reflexion', en: 'Theory and Reflection' },
+        text: {
+            de: 'Die kritische Methodenreflexion setzt sich damit auseinander, wie digitale Technologien die archäologische Arbeit verändern und archäologische Erkenntnisprozesse prägen. Dabei gilt es zu hinterfragen, welche sozialen, ethischen, kulturellen und wissenschaftspolitischen Aspekte bei deren Anwendung und Entwicklung zu berücksichtigen sind und welche theoretischen Rahmungen für ihren Einsatz benötigt werden.',
+            en: 'Critical methodological reflection discusses how digital technologies are transforming archaeological work and how they shape archaeological knowledge production. In doing so, it is important to examine which social, ethical, and cultural aspects, as well as issues related to science policy, need to be taken into account in their application and development and to reflect on theoretical frameworks required for their use.'
+        }
+    },
+    {
+        id: 'spatial-data', icon: '⌖', networkLabels: ['Spatial Data Acquisition', 'Geophysical Survey', 'Remote Sensing & Aerial Photogrammetry', 'Terrestrial Survey & 3D Scanning'],
+        title: { de: 'Räumliche Datenerfassung', en: 'Spatial Data Acquisition' },
+        text: {
+            de: 'In der landschaftsarchäologischen Forschung spielt die Gewinnung und Verarbeitung raumbezogener Daten eine zentrale Rolle. Remote Sensing, etwa LiDAR-Scans oder digitale Luftbilder, kann die Entwicklung ganzer Kulturlandschaften widerspiegeln. Mit geophysikalischen Prospektionsverfahren wie Geomagnetik, Georadar, Geoelektrik und der Einmessung von Einzelfunden lassen sich zudem Einblicke in Fundstellen gewinnen, die obertägig nicht mehr erhalten sind.',
+            en: 'In landscape archaeology, the collection and processing of spatial data play a key role. Remote sensing, such as LiDAR scans or digital aerial photography, can reflect the development of entire cultural landscapes. Geophysical and archaeological survey methods including magnetometry, ground-penetrating radar, electrical resistivity, and single-find recording also provide insights into sites that are no longer visible above ground.'
+        }
+    },
+    {
+        id: 'gis', icon: '▦', networkLabels: ['Spatial Analysis (GIS)', 'Visibility & Path Analysis', 'Proximity & Density Analysis', 'Digital Cartography & WebGIS'],
+        title: { de: 'Räumliche Analyse (GIS)', en: 'Spatial Analysis (GIS)' },
+        text: {
+            de: 'Geographische Informationssysteme ermöglichen das Verschneiden unterschiedlicher Arten von raumbezogenen Daten, etwa zu archäologischen Fundstellen, Naturraum, Infrastruktur oder Erosion. Über den Aufbau größerer Datensätze ist eine Analyse ganzer Kulturlandschaften möglich. Vergleiche von Lageparametern, Sichtfeldanalysen, das Modellieren territorialer Gliederungen beziehungsweise Wirtschaftsmuster oder Predictive Modelling sind nur einige der archäologisch relevanten Analysemethoden.',
+            en: 'Geographic Information Systems (GIS) enable the blending of different types of spatial data, for example on archaeological sites, natural environment, infrastructure, or erosion. By compiling larger datasets, it is possible to analyse entire cultural landscapes. Comparisons of location parameters, viewshed analyses, the modelling of territories, site catchments, and predictive modelling are only some of the archaeological applications.'
+        }
+    },
+    {
+        id: 'simulation-statistics', icon: '∑', networkLabels: ['Computer Simulations', 'Quantitative Analysis & Statistics', 'Bayesian Modelling', 'Agent-Based Modelling (ABM)'],
+        title: { de: 'Computersimulationen und Statistik', en: 'Computer Simulations & Statistics' },
+        text: {
+            de: 'Computersimulationen und statistische Verfahren helfen dabei, archäologische Prozesse, Verteilungen und Variationen systematisch zu untersuchen. Sie werden etwa genutzt, um Hypothesen zu Siedlungs- und Mobilitätsdynamiken, zur Nutzung von Landschaften oder zu Beziehungen zwischen Fundgruppen transparent zu prüfen. Je nach Fragestellung reichen die Ansätze von deskriptiver und multivariater Statistik über räumliche Modellierungen bis zu agentenbasierten Simulationen. Entscheidend ist dabei die Verbindung von Modell, archäologischem Kontext und Unsicherheit: Ergebnisse machen Annahmen nachvollziehbar und eröffnen Vergleichsräume, ersetzen aber nicht die fachliche Interpretation der Quellen.',
+            en: 'Computer simulations and statistical methods help investigate archaeological processes, distributions, and variation systematically. They can be used to examine hypotheses about settlement and mobility dynamics, landscape use, or relationships among groups of finds in a transparent way. Depending on the question, approaches range from descriptive and multivariate statistics to spatial modelling and agent-based simulation. Their value lies in connecting models, archaeological context, and uncertainty: results make assumptions explicit and open up spaces for comparison, but do not replace source-based interpretation.'
+        }
+    },
+    {
+        id: 'sna', icon: '⟐', networkLabels: ['Network Analysis (SNA)'],
+        title: { de: 'Netzwerkanalyse (SNA)', en: 'Network Analysis (SNA)' },
+        text: {
+            de: 'Die Soziale Netzwerkanalyse macht Beziehungsstrukturen zwischen Menschen, Orten, Objekten und Wissensbeständen sichtbar. In der Archäologie können beispielsweise gemeinsame Merkmale von Fundstücken, technische Traditionen, räumliche Nähe, Austauschwege oder die Überlieferung von Sammlungen als Netzwerke untersucht werden. Ausgehend von klar definierten Knoten und Beziehungen lassen sich Gruppen, Vermittlungspositionen und Muster von Verbindung oder Trennung erkunden. Die Methode unterstützt damit den Vergleich komplexer Datenbestände und die Entwicklung überprüfbarer Fragen zu Produktion, Mobilität, Kommunikation und kulturellem Transfer.',
+            en: 'Social Network Analysis makes relational structures among people, places, objects, and bodies of knowledge visible. In archaeology, shared characteristics of finds, technical traditions, spatial proximity, exchange routes, or the transmission of collections can be examined as networks. Starting from clearly defined nodes and relationships, the method can explore groups, brokerage positions, and patterns of connection or separation. It thus supports the comparison of complex datasets and the development of testable questions about production, mobility, communication, and cultural transfer.'
+        }
+    },
+    {
+        id: 'outreach', icon: '↗', networkLabels: ['Science Communication & Public Outreach'],
+        title: { de: 'Wissenschaftskommunikation und Public Outreach', en: 'Science Communication & Public Outreach' },
+        text: {
+            de: 'Archäologie lebt vom Austausch zwischen Forschung und Gesellschaft. Wissenschaftskommunikation und Public Outreach machen aktuelle Erkenntnisse, Methoden und Fragestellungen für unterschiedliche Zielgruppen zugänglich und fördern den Dialog über den Wert des kulturellen Erbes. Digitale Medien, interaktive Formate und partizipative Ansätze eröffnen neue Möglichkeiten der Vermittlung. Gleichzeitig liefern lokales Wissen, ehrenamtliches Engagement, neue Perspektiven und gesellschaftliche Diskussionen wichtige Impulse für Forschung, Interpretation und den nachhaltigen Umgang mit unserem kulturellen Erbe.',
+            en: 'Archaeology thrives on the exchange between research and society. Science communication and public outreach make current findings, methods, and research questions accessible to diverse audiences and foster dialogue about the value of cultural heritage. Digital media, interactive formats, and participatory approaches create new opportunities for engagement. At the same time, local knowledge, voluntary engagement, new perspectives, and public debate provide important impulses for research, interpretation, and the sustainable stewardship of shared cultural heritage.'
+        }
+    }
+];
+
+const networkProjectRoutes = {
+    'Celtic Gold': 'celtic-gold-followup',
+    'Coral Trade': 'coraltrade',
+    'Citizen Science and Geographical Information Systems': 'citizen-science-gis',
+    'Kulturlandschaftsgenese östl. civitas treverorum': 'humans-and-environment-hunnenring',
+    'Mensch & Umwelt': 'humans-and-environment-hunnenring',
+    'Nachlass Mortillet': 'mortillet-estate-digital-indexing',
+    'Roman Fort of Hermeskeil': 'hermeskeil-military-camp',
+    'Inwertsetzung Monumentalgrabhügel Oberlöstern': 'oberloestern-visualization-tourism',
+    'Squad Team Geophysical Survey': 'squad-team-geophysical-survey',
+    'Vom Gipsabguss zur Punktwolke': 'vom-gipsabguss-zur-punktwolke',
+    'Cultural Landscape Reborn - Laser Scan Survey and Modelling': 'cultural-landscape-laserscan',
+    'DigiGlue': 'digiglue-wall-painting',
+    'Digital Methods in Building Archaeology': 'digital-methods-building-archaeology',
+    'Roman Relief Art in the Digital Age': 'roman-relief-art-digital-age',
+    'Science Communication and Public Outreach': 'science-communication-public-outreach'
+};
+
+function competenceConnections(definition) {
+    const nodes = store.network?.nodes || [];
+    const edges = store.network?.edges || [];
+    const nodeById = new Map(nodes.map(node => [node.key, node]));
+    const methodIds = new Set(nodes
+        .filter(node => definition.networkLabels.includes(node.attributes.label))
+        .map(node => node.key));
+    const projectIds = new Set();
+
+    edges.forEach(edge => {
+        const source = nodeById.get(edge.source);
+        const target = nodeById.get(edge.target);
+        if (methodIds.has(edge.source) && target?.attributes.role === 'Project') projectIds.add(edge.target);
+        if (methodIds.has(edge.target) && source?.attributes.role === 'Project') projectIds.add(edge.source);
+    });
+
+    const personIds = new Set();
+    edges.forEach(edge => {
+        const source = nodeById.get(edge.source);
+        const target = nodeById.get(edge.target);
+        if (projectIds.has(edge.source) && target?.attributes.role === 'Person') personIds.add(edge.target);
+        if (projectIds.has(edge.target) && source?.attributes.role === 'Person') personIds.add(edge.source);
+    });
+
+    const byLabel = (a, b) => {
+        const lastName = node => node.attributes.label.trim().split(/\s+/).pop();
+        return lastName(a).localeCompare(lastName(b), currentLang)
+            || a.attributes.label.localeCompare(b.attributes.label, currentLang);
+    };
+    return {
+        people: [...personIds].map(id => nodeById.get(id)).filter(Boolean).sort(byLabel),
+        projects: [...projectIds].map(id => nodeById.get(id)).filter(Boolean).sort(byLabel)
+    };
+}
+
+function competenceProjectRoute(projectNode) {
+    const label = projectNode.attributes.label;
+    if (networkProjectRoutes[label]) return networkProjectRoutes[label];
+    const project = (store.projects.projects || []).find(item =>
+        item.title?.de === label || item.title?.en === label || item.id === label
+    );
+    return project?.id || null;
+}
+
+function renderCompetencies(container) {
+    const personLinks = people => people.length
+        ? people.map(person => {
+            const name = person.attributes.label;
+            const url = store.links[name];
+            return url
+                ? `<a class="competence-link competence-person-link" href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(name)} <span aria-hidden="true">↗</span></a>`
+                : `<a class="competence-link competence-person-link" href="#people" data-page-link="people">${escapeHtml(name)}</a>`;
+        }).join('')
+        : `<p class="competence-empty">${t('competence_no_people')}</p>`;
+    const projectLinks = projects => projects.length
+        ? projects.map(project => {
+            const route = competenceProjectRoute(project);
+            const label = project.attributes.label;
+            return route
+                ? `<a class="competence-link competence-project-link" href="#project/${escapeHtml(route)}" data-competence-project="${escapeHtml(route)}">${escapeHtml(label)} <span aria-hidden="true">→</span></a>`
+                : `<a class="competence-link competence-project-link" href="#projects" data-page-link="projects">${escapeHtml(label)} <span aria-hidden="true">→</span></a>`;
+        }).join('')
+        : `<p class="competence-empty">${t('competence_no_projects')}</p>`;
+
+    const orderedCompetencies = [...competenceDefinitions].sort((a, b) =>
+        localized(a.title).localeCompare(localized(b.title), currentLang)
+    );
+    let selectedCompetenceId = orderedCompetencies[0]?.id;
+
+    const detailMarkup = competence => {
+        const index = orderedCompetencies.findIndex(item => item.id === competence.id) + 1;
+        const connections = competenceConnections(competence);
+        return `<div class="competence-display-inner">
+            <div class="competence-display-heading">
+                <span class="competence-symbol" aria-hidden="true">${competence.icon}</span>
+                <div><span class="competence-index">${String(index).padStart(2, '0')} / ${String(orderedCompetencies.length).padStart(2, '0')}</span><h2>${escapeHtml(localized(competence.title))}</h2></div>
+            </div>
+            <p class="competence-copy">${escapeHtml(localized(competence.text))}</p>
+            <div class="competence-connections">
+                <section><h3>${t('competence_people')}</h3><div class="competence-links">${personLinks(connections.people)}</div></section>
+                <section><h3>${t('competence_projects')}</h3><div class="competence-links">${projectLinks(connections.projects)}</div></section>
+            </div>
+        </div>`;
+    };
+
+    container.innerHTML = `
+        <header class="page-header reveal">
+            <span class="page-kicker">${t('competencies_kicker')}</span>
+            <h1 class="page-title">${t('page_competencies')}</h1>
+            <p class="section-intro">${t('intro_competencies')}</p>
+        </header>
+        <section class="competence-browser reveal" aria-label="${escapeHtml(t('page_competencies'))}">
+            <nav class="competence-nav" aria-label="${escapeHtml(t('page_competencies'))}">
+                ${orderedCompetencies.map(competence => `<button type="button" class="competence-nav-item" data-competence-id="${competence.id}" aria-current="false"><span class="competence-nav-symbol" aria-hidden="true">${competence.icon}</span><span>${escapeHtml(localized(competence.title))}</span></button>`).join('')}
+            </nav>
+            <article class="competence-display" aria-live="polite"></article>
+        </section>`;
+
+    bindPageLinks(container);
+    const display = container.querySelector('.competence-display');
+    const bindDetailLinks = () => {
+        display.querySelectorAll('[data-page-link]').forEach(link => {
+            link.addEventListener('click', event => {
+                event.preventDefault();
+                navigateToPage(link.dataset.pageLink);
+            });
+        });
+        display.querySelectorAll('[data-competence-project]').forEach(link => {
+            link.addEventListener('click', event => {
+                event.preventDefault();
+                navigateToPage('projects', link.dataset.competenceProject);
+            });
+        });
+    };
+    const renderDetail = (animate = false) => {
+        const competence = orderedCompetencies.find(item => item.id === selectedCompetenceId);
+        if (!competence) return;
+        const paintDetail = () => {
+            display.innerHTML = detailMarkup(competence);
+            display.classList.remove('is-leaving', 'is-changing');
+            window.requestAnimationFrame(() => display.classList.add('is-changing'));
+            bindDetailLinks();
+        };
+        if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            display.classList.add('is-leaving');
+            window.setTimeout(paintDetail, 180);
+        } else {
+            paintDetail();
+        }
+        container.querySelectorAll('.competence-nav-item').forEach(button => {
+            const isActive = button.dataset.competenceId === selectedCompetenceId;
+            button.classList.toggle('is-active', isActive);
+            button.setAttribute('aria-current', String(isActive));
+        });
+    };
+    renderDetail();
+    container.querySelectorAll('.competence-nav-item').forEach(button => {
+        button.addEventListener('click', () => {
+            if (button.dataset.competenceId === selectedCompetenceId) return;
+            selectedCompetenceId = button.dataset.competenceId;
+            renderDetail(true);
         });
     });
 }

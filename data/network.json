@@ -115,7 +115,7 @@
     {
       "key": "62",
       "attributes": {
-        "label": "Landesdenkmalamt Saarland",
+        "label": "Landesdenkmalamt Saarland und Partner:innen",
         "x": -2117.4812,
         "y": 3726.6748,
         "z": 1.3240079E-4,
@@ -349,7 +349,7 @@
     {
       "key": "11",
       "attributes": {
-        "label": "Citizen Science",
+        "label": "Citizen Science and Geographical Information Systems",
         "x": -1784.9766,
         "y": 2807.091,
         "z": 0.0054882406,
@@ -674,7 +674,7 @@
     {
       "key": "67",
       "attributes": {
-        "label": "Taskforce Geophysical Survey",
+        "label": "Squad Team Geophysical Survey",
         "x": -1132.1929,
         "y": 2940.9077,
         "z": 0.004056013,
@@ -917,7 +917,24 @@
         "rang": 3.0,
         "role": "Method"
       }
-    }
+    },
+    {"key": "74", "attributes": {"label": "Wolfram Ney", "x": -1500.0, "y": 2350.0, "size": 72.0, "color": "#e06666", "role": "Person"}},
+    {"key": "75", "attributes": {"label": "Rouven Reinhard", "x": -1425.0, "y": 2300.0, "size": 72.0, "color": "#e06666", "role": "Person"}},
+    {"key": "76", "attributes": {"label": "Constanze Höpken", "x": -1350.0, "y": 2250.0, "size": 72.0, "color": "#e06666", "role": "Person"}},
+    {"key": "77", "attributes": {"label": "Heribert Feldhaus", "x": -1275.0, "y": 2200.0, "size": 72.0, "color": "#e06666", "role": "Person"}},
+    {"key": "78", "attributes": {"label": "Nicole Kasparek", "x": -1200.0, "y": 2150.0, "size": 72.0, "color": "#e06666", "role": "Person"}},
+    {"key": "79", "attributes": {"label": "Michael Ecker", "x": -1125.0, "y": 2100.0, "size": 72.0, "color": "#e06666", "role": "Person"}},
+    {"key": "80", "attributes": {"label": "Stefan Zender", "x": -1050.0, "y": 2050.0, "size": 72.0, "color": "#e06666", "role": "Person"}},
+    {"key": "81", "attributes": {"label": "Volker Arnold", "x": -975.0, "y": 2000.0, "size": 72.0, "color": "#e06666", "role": "Person"}},
+    {"key": "82", "attributes": {"label": "Christoph Hussong", "x": -900.0, "y": 1950.0, "size": 72.0, "color": "#e06666", "role": "Person"}},
+    {"key": "83", "attributes": {"label": "Frank Brauneck", "x": -825.0, "y": 1900.0, "size": 72.0, "color": "#e06666", "role": "Person"}},
+    {"key": "84", "attributes": {"label": "Nicolas Nunold", "x": 1150.0, "y": 1750.0, "size": 72.0, "color": "#e06666", "role": "Person"}},
+    {"key": "85", "attributes": {"label": "Anja Klöckner", "x": -4200.0, "y": 1500.0, "size": 72.0, "color": "#e06666", "role": "Person"}},
+    {"key": "86", "attributes": {"label": "Cultural Landscape Reborn - Laser Scan Survey and Modelling", "x": -1800.0, "y": 2600.0, "size": 72.0, "color": "#8e7cc3", "role": "Project"}},
+    {"key": "87", "attributes": {"label": "DigiGlue", "x": -3900.0, "y": 450.0, "size": 72.0, "color": "#8e7cc3", "role": "Project"}},
+    {"key": "88", "attributes": {"label": "Digital Methods in Building Archaeology", "x": -1500.0, "y": 1800.0, "size": 72.0, "color": "#8e7cc3", "role": "Project"}},
+    {"key": "89", "attributes": {"label": "Roman Relief Art in the Digital Age", "x": -3800.0, "y": 900.0, "size": 72.0, "color": "#8e7cc3", "role": "Project"}},
+    {"key": "90", "attributes": {"label": "Science Communication and Public Outreach", "x": -800.0, "y": 2400.0, "size": 72.0, "color": "#8e7cc3", "role": "Project"}}
   ],
   "edges": [
     {
@@ -2145,39 +2162,6 @@
       }
     },
     {
-      "key": "269",
-      "source": "45",
-      "target": "67",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "270",
-      "source": "46",
-      "target": "67",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
-      "key": "271",
-      "source": "47",
-      "target": "67",
-      "attributes": {
-        "label": "member_of",
-        "color": "#c0c0c0",
-        "weight": 2.0,
-        "relation": "member_of"
-      }
-    },
-    {
       "key": "272",
       "source": "48",
       "target": "67",
@@ -2771,6 +2755,59 @@
         "weight": 1.0,
         "relation": "null"
       }
-    }
+    },
+    {"key":"334","source":"74","target":"62","attributes":{"label":"affiliated_with","weight":2.0,"relation":"affiliated_with"}},
+    {"key":"335","source":"75","target":"62","attributes":{"label":"affiliated_with","weight":2.0,"relation":"affiliated_with"}},
+    {"key":"336","source":"76","target":"62","attributes":{"label":"affiliated_with","weight":2.0,"relation":"affiliated_with"}},
+    {"key":"337","source":"77","target":"62","attributes":{"label":"affiliated_with","weight":2.0,"relation":"affiliated_with"}},
+    {"key":"338","source":"78","target":"62","attributes":{"label":"affiliated_with","weight":2.0,"relation":"affiliated_with"}},
+    {"key":"339","source":"79","target":"62","attributes":{"label":"affiliated_with","weight":2.0,"relation":"affiliated_with"}},
+    {"key":"340","source":"80","target":"62","attributes":{"label":"affiliated_with","weight":2.0,"relation":"affiliated_with"}},
+    {"key":"341","source":"81","target":"62","attributes":{"label":"affiliated_with","weight":2.0,"relation":"affiliated_with"}},
+    {"key":"342","source":"82","target":"62","attributes":{"label":"affiliated_with","weight":2.0,"relation":"affiliated_with"}},
+    {"key":"343","source":"83","target":"62","attributes":{"label":"affiliated_with","weight":2.0,"relation":"affiliated_with"}},
+    {"key":"344","source":"84","target":"59","attributes":{"label":"affiliated_with","weight":2.0,"relation":"affiliated_with"}},
+    {"key":"345","source":"84","target":"67","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"346","source":"48","target":"86","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"347","source":"75","target":"86","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"348","source":"80","target":"86","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"349","source":"81","target":"86","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"350","source":"45","target":"86","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"351","source":"86","target":"4","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"352","source":"86","target":"18","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"353","source":"86","target":"31","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"354","source":"74","target":"11","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"355","source":"75","target":"11","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"356","source":"11","target":"4","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"357","source":"11","target":"18","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"358","source":"11","target":"31","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"359","source":"78","target":"87","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"360","source":"79","target":"87","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"361","source":"47","target":"87","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"362","source":"40","target":"87","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"363","source":"87","target":"8","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"364","source":"87","target":"7","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"365","source":"87","target":"17","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"366","source":"87","target":"65","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"367","source":"87","target":"29","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"368","source":"77","target":"88","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"369","source":"82","target":"88","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"370","source":"83","target":"88","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"371","source":"88","target":"5","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"372","source":"88","target":"7","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"373","source":"88","target":"29","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"374","source":"42","target":"89","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"375","source":"40","target":"89","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"376","source":"85","target":"89","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"377","source":"76","target":"89","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"378","source":"74","target":"89","attributes":{"label":"member_of","weight":2.0,"relation":"member_of"}},
+    {"key":"379","source":"89","target":"7","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"380","source":"89","target":"8","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"381","source":"89","target":"9","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"382","source":"89","target":"29","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"383","source":"89","target":"28","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"384","source":"90","target":"28","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"385","source":"90","target":"32","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}},
+    {"key":"386","source":"90","target":"33","attributes":{"label":"utilizes","weight":2.0,"relation":"utilizes"}}
   ]
 }
