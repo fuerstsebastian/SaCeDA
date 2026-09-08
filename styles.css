@@ -367,14 +367,6 @@ input:focus-visible {
     transform: scaleX(1);
 }
 
-.nav-links .nav-explorer {
-    margin-left: .2rem;
-    padding-inline: 1.15rem;
-    border: 1px solid rgba(95, 243, 223, .25);
-    color: #bafbf1;
-    background: linear-gradient(135deg, rgba(26, 157, 165, .13), rgba(36, 127, 190, .1));
-}
-
 .nav-actions {
     display: flex;
     align-items: center;
@@ -2624,7 +2616,6 @@ footer::before {
     }
     .nav-links.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
     .nav-links a { width: 100%; border-radius: 9px; }
-    .nav-links .nav-explorer { margin-left: 0; }
     .mobile-menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
     .mobile-menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
     .hero-section { min-height: 780px; }
