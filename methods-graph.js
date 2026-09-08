@@ -17,16 +17,15 @@ window.initCompetenceGraph = function initCompetenceGraph(fullData, containerId,
     const edges = fullData.edges || [];
     const peopleNodes = allNodes.filter(node => node.attributes.role === 'Person');
     const methodNodes = allNodes.filter(node => node.attributes.role === 'Method');
-    const fieldNodes = allNodes.filter(node => node.attributes.role === 'Application Field');
-    const competenceNodes = [...methodNodes, ...fieldNodes];
+    const competenceNodes = methodNodes;
     const projectNodes = allNodes.filter(node => node.attributes.role === 'Project');
     const peopleMap = new Map(peopleNodes.map(node => [node.key, node]));
     const competenceMap = new Map(competenceNodes.map(node => [node.key, node]));
 
-    const hierarchy = { roots: [], children: {}, fields: fieldNodes };
+    const hierarchy = { roots: [], children: {} };
     competenceNodes.forEach(node => { hierarchy.children[node.key] = []; });
     edges.forEach(edge => {
-        if (edge.attributes?.relation !== 'has_subcategory') return;
+        if ((edge.attributes?.relation === 'has_subcategory' ? edge.attributes.relation : edge.attributes?.label) !== 'has_subcategory') return;
         const child = competenceMap.get(edge.target);
         if (child && hierarchy.children[edge.source]) hierarchy.children[edge.source].push(child);
     });
@@ -56,10 +55,22 @@ window.initCompetenceGraph = function initCompetenceGraph(fullData, containerId,
         });
     });
 
-    const graphNodes = [...peopleNodes, ...competenceNodes];
-    const graphLinks = [...inferredLinks.values()];
-    const activePeople = new Set(peopleNodes.map(node => node.key));
-    const activeCompetencies = new Set(competenceNodes.map(node => node.key));
+    const hierarchyLinks = edges
+        .filter(edge => (edge.attributes?.relation === 'has_subcategory' || edge.attributes?.label === 'has_subcategory') && competenceMap.has(edge.source) && competenceMap.has(edge.target))
+        .map(edge => ({ source: edge.source, target: edge.target, weight: 1, hierarchy: true }));
+    const projectIds = new Set(projectNodes.map(node => node.key));
+    const projectLinks = edges.filter(edge =>
+        (projectIds.has(edge.source) && (competenceMap.has(edge.target) || peopleMap.has(edge.target))) ||
+        (projectIds.has(edge.target) && (competenceMap.has(edge.source) || peopleMap.has(edge.source)))
+    ).map(edge => ({ source: edge.source, target: edge.target, weight: 1 }));
+    const graphNodes = [...peopleNodes, ...competenceNodes, ...projectNodes];
+    const graphLinks = [...inferredLinks.values(), ...hierarchyLinks];
+    const activePeople = new Set();
+    const activeCompetencies = new Set(hierarchy.roots.map(node => node.key));
+    const expandedCompetencies = new Set();
+    let peopleVisible = false;
+    let projectsVisible = false;
+    let peopleFilterOpen = false;
     const cleanupHandlers = [];
     let selectedKey = null;
     let width = Math.max(container.clientWidth, 360);
@@ -99,12 +110,14 @@ window.initCompetenceGraph = function initCompetenceGraph(fullData, containerId,
     }
 
     function circleRadius(node) {
+        if (node.attributes.role === 'Project') return 13;
         if (node.attributes.role === 'Person') return 12;
         const rank = Number(node.attributes.rang) || 3;
         return rank === 1 ? 16 : rank === 2 ? 11 : 7;
     }
 
     function nodeColor(node) {
+        if (node.attributes.role === 'Project') return '#c4a0ff';
         if (node.attributes.role === 'Person') return '#e89a72';
         if (node.attributes.role === 'Application Field') return '#5ff3df';
         return Number(node.attributes.rang) === 1 ? '#55c9ff' : '#3b91bd';
@@ -138,17 +151,48 @@ window.initCompetenceGraph = function initCompetenceGraph(fullData, containerId,
         const related = visibleLinkIdsFor(node.key);
         const connections = Math.max(0, related.size - 1);
         const role = labels.roles?.[node.attributes.role] || node.attributes.role;
-        const german = document.documentElement.lang === 'de';
-        const connectionText = german
+        const language = document.documentElement.lang;
+        const connectionText = language === 'de'
             ? `${connections} direkte ${connections === 1 ? 'Verbindung' : 'Verbindungen'}`
-            : `${connections} direct ${connections === 1 ? 'connection' : 'connections'}`;
+            : language === 'fr'
+                ? `${connections} ${connections === 1 ? 'relation directe' : 'relations directes'}`
+                : `${connections} direct ${connections === 1 ? 'connection' : 'connections'}`;
         inspector.innerHTML = `
             <span class="inspector-label">${labels.inspectorLabel || 'Active focus'}</span>
             <strong>${node.attributes.label}</strong>
             <p>${role} · ${connectionText}</p>`;
+        const appendLink = (text, href) => {
+            const link = document.createElement('a');
+            link.className = 'competence-link';
+            link.textContent = text + ' →';
+            link.href = href;
+            inspector.appendChild(link);
+        };
+        if (node.attributes.role === 'Project') {
+            const route = labels.projectRoute?.(node);
+            if (route) appendLink(language === 'de' ? 'Projekt öffnen' : language === 'fr' ? 'Ouvrir le projet' : 'Open project', '#project/' + route);
+        }
+        if (competenceMap.has(node.key)) {
+            const names = new Set([node, ...descendantsOf(node.key)].map(item => item.attributes.label));
+            const descriptions = (labels.descriptions || []).filter(item => item.networkLabels.some(name => names.has(name)));
+            descriptions.forEach(item => appendLink(item.title, '#competencies/' + item.id));
+            if (!descriptions.length) appendLink(language === 'de' ? 'Kompetenzübersicht' : language === 'fr' ? 'Aperçu des compétences' : 'Expertise overview', '#competencies');
+            projectNodes.filter(project => [...(adjacency.get(project.key) || [])].some(key =>
+                names.has(competenceMap.get(key)?.attributes.label)
+            )).forEach(project => {
+                const route = labels.projectRoute?.(project);
+                if (route) appendLink(project.attributes.label, '#project/' + route);
+            });
+        }
     }
 
     function applyFocus() {
+        document.querySelectorAll('[data-competence-key]').forEach(button => {
+            const selected = button.dataset.competenceKey === selectedKey;
+            button.classList.toggle('is-selected', selected);
+            button.setAttribute('aria-pressed', String(selected));
+        });
+        nodeSelection.attr('aria-pressed', node => String(node.key === selectedKey));
         if (!selectedKey) {
             nodeSelection.classed('is-active is-related is-dimmed', false);
             linkSelection.classed('is-active is-dimmed', false);
@@ -167,29 +211,78 @@ window.initCompetenceGraph = function initCompetenceGraph(fullData, containerId,
     }
 
     function selectNode(key) {
-        selectedKey = selectedKey === key ? null : key;
-        applyFocus();
+        const wasSelected = selectedKey === key;
+        selectedKey = key;
+        if (competenceMap.has(key) && (hierarchy.children[key] || []).length) {
+            if (wasSelected && expandedCompetencies.has(key)) expandedCompetencies.delete(key);
+            else expandedCompetencies.add(key);
+            syncCompetenceVisibility();
+        } else applyFocus();
+    }
+
+    function descendantsOf(key) {
+        const descendants = [];
+        (hierarchy.children[key] || []).forEach(child => {
+            descendants.push(child);
+            descendants.push(...descendantsOf(child.key));
+        });
+        return descendants;
+    }
+
+    function setAllSubcategories(expanded) {
+        expandedCompetencies.clear();
+        if (expanded) {
+            competenceNodes
+                .filter(node => (hierarchy.children[node.key] || []).length)
+                .forEach(node => expandedCompetencies.add(node.key));
+        }
+        syncCompetenceVisibility();
+    }
+
+    function syncCompetenceVisibility() {
+        activeCompetencies.clear();
+        hierarchy.roots.forEach(root => activeCompetencies.add(root.key));
+        const addExpandedChildren = key => {
+            if (!expandedCompetencies.has(key)) return;
+            (hierarchy.children[key] || []).forEach(child => {
+                activeCompetencies.add(child.key);
+                addExpandedChildren(child.key);
+            });
+        };
+        hierarchy.roots.forEach(root => addExpandedChildren(root.key));
+        renderMethodTree();
+        updateSubcategoryButton();
+        updateGraph();
+    }
+
+    function toggleCompetence(key) {
+        if (!(hierarchy.children[key] || []).length) return;
+        if (expandedCompetencies.has(key)) expandedCompetencies.delete(key);
+        else expandedCompetencies.add(key);
+        syncCompetenceVisibility();
     }
 
     function updateGraph() {
         const visibleNodes = graphNodes.filter(node =>
-            node.attributes.role === 'Person' ? activePeople.has(node.key) : activeCompetencies.has(node.key)
+            node.attributes.role === 'Person' ? activePeople.has(node.key) :
+            node.attributes.role === 'Project' ? projectsVisible : activeCompetencies.has(node.key)
         );
         const visibleIds = new Set(visibleNodes.map(node => node.key));
-        const visibleLinks = graphLinks.filter(item => visibleIds.has(idOf(item.source)) && visibleIds.has(idOf(item.target)));
+        const visibleLinks = (projectsVisible ? [...hierarchyLinks, ...projectLinks] : graphLinks)
+            .filter(item => visibleIds.has(idOf(item.source)) && visibleIds.has(idOf(item.target)));
 
         if (selectedKey && !visibleIds.has(selectedKey)) selectedKey = null;
 
         linkSelection = linkSelection.data(visibleLinks, item => `${idOf(item.source)}-${idOf(item.target)}`);
-        linkSelection.exit().transition().duration(220).style('opacity', 0).remove();
+        linkSelection.exit().remove();
         linkSelection = linkSelection.enter()
             .append('line')
-            .attr('class', 'graph-link')
+            .attr('class', item => `graph-link${item.hierarchy ? ' hierarchy-link' : ''}`)
             .attr('stroke-width', item => Math.max(1, Math.sqrt(item.weight) * 1.25))
             .merge(linkSelection);
 
         nodeSelection = nodeSelection.data(visibleNodes, node => node.key);
-        nodeSelection.exit().transition().duration(220).style('opacity', 0).remove();
+        nodeSelection.exit().remove();
 
         const nodeEnter = nodeSelection.enter()
             .append('g')
@@ -201,7 +294,8 @@ window.initCompetenceGraph = function initCompetenceGraph(fullData, containerId,
             .attr('tabindex', 0)
             .attr('role', 'button')
             .attr('aria-label', node => `${node.attributes.label}, ${labels.roles?.[node.attributes.role] || node.attributes.role}`)
-            .on('pointerup', (event, node) => {
+            .style('color', nodeColor)
+            .on('click', (event, node) => {
                 event.stopPropagation();
                 if (event.defaultPrevented) return;
                 selectNode(node.key);
@@ -213,11 +307,20 @@ window.initCompetenceGraph = function initCompetenceGraph(fullData, containerId,
                 }
             })
             .call(d3.drag()
+                .clickDistance(5)
                 .on('start', dragStarted)
                 .on('drag', dragged)
                 .on('end', dragEnded));
 
         nodeEnter.append('circle')
+            .attr('class', 'node-halo')
+            .attr('r', node => circleRadius(node) + 9)
+            .attr('fill', nodeColor)
+            .attr('fill-opacity', .6)
+            .attr('stroke', 'none');
+
+        nodeEnter.append('circle')
+            .attr('class', 'node-core')
             .attr('r', circleRadius)
             .attr('fill', nodeColor)
             .attr('fill-opacity', node => node.attributes.role === 'Method' && Number(node.attributes.rang) > 1 ? .88 : 1)
@@ -244,48 +347,60 @@ window.initCompetenceGraph = function initCompetenceGraph(fullData, containerId,
         applyFocus();
     }
 
-    function renderMethodTree(items, target, level = 0) {
+    const methodsList = document.getElementById('filter-methods-list');
+    const peopleList = document.getElementById('filter-people-list');
+
+    function renderMethodTree(items = hierarchy.roots, target = methodsList, level = 0) {
+        if (!target) return;
+        if (level === 0) target.replaceChildren();
         [...items]
             .sort((a, b) => a.attributes.label.localeCompare(b.attributes.label))
             .forEach(item => {
-                const row = document.createElement('label');
-                row.className = 'filter-item';
-                row.style.paddingLeft = `${.35 + level * .85}rem`;
-                if (level === 0) row.style.fontWeight = '700';
-
-                const checkbox = document.createElement('input');
-                checkbox.type = 'checkbox';
-                checkbox.checked = activeCompetencies.has(item.key);
-                checkbox.dataset.graphGroup = 'methods';
-                checkbox.dataset.key = item.key;
-                checkbox.addEventListener('change', () => {
-                    if (checkbox.checked) activeCompetencies.add(item.key);
-                    else activeCompetencies.delete(item.key);
-                    updateGraph();
-                });
-
-                const text = document.createElement('span');
-                text.textContent = item.attributes.label;
-                row.append(checkbox, text);
+                const children = hierarchy.children[item.key] || [];
+                const hasChildren = children.length > 0;
+                const row = document.createElement('button');
+                row.type = 'button';
+                row.className = `competence-tree-item${level === 0 ? ' is-root' : ''}${hasChildren ? '' : ' is-leaf'}`;
+                row.textContent = item.attributes.label;
+                row.dataset.competenceKey = item.key;
+                row.addEventListener('click', () => selectNode(item.key));
+                if (hasChildren) {
+                    row.setAttribute('aria-expanded', String(expandedCompetencies.has(item.key)));
+                } else {
+                    row.setAttribute('aria-label', item.attributes.label);
+                }
                 target.appendChild(row);
 
-                const children = hierarchy.children[item.key] || [];
-                if (children.length) renderMethodTree(children, target, level + 1);
+                if (hasChildren && expandedCompetencies.has(item.key)) {
+                    const branch = document.createElement('div');
+                    branch.className = 'competence-tree-children';
+                    if (level === 0) {
+                        const caption = document.createElement('div');
+                        caption.className = 'competence-tree-caption';
+                        caption.textContent = labels.subcategoriesLabel || 'Subcategories';
+                        branch.appendChild(caption);
+                    }
+                    target.appendChild(branch);
+                    renderMethodTree(children, branch, level + 1);
+                }
             });
     }
 
-    const methodsList = document.getElementById('filter-methods-list');
-    const peopleList = document.getElementById('filter-people-list');
-    if (methodsList) {
-        renderMethodTree(hierarchy.roots, methodsList);
-        if (hierarchy.fields.length) {
-            const sectionLabel = document.createElement('div');
-            sectionLabel.className = 'filter-section-label';
-            sectionLabel.textContent = labels.applicationFieldsLabel || 'Application fields';
-            methodsList.appendChild(sectionLabel);
-            renderMethodTree(hierarchy.fields, methodsList);
-        }
+    function updateSubcategoryButton() {
+        const button = document.querySelector('[data-graph-action="toggle-all-subcategories"]');
+        if (!button) return;
+        const expandableKeys = competenceNodes
+            .filter(node => (hierarchy.children[node.key] || []).length)
+            .map(node => node.key);
+        const allExpanded = expandableKeys.length > 0 && expandableKeys.every(key => expandedCompetencies.has(key));
+        button.textContent = allExpanded
+            ? labels.hideAllSubcategoriesLabel || 'Hide all subcategories'
+            : labels.showAllSubcategoriesLabel || 'Show all subcategories';
+        button.classList.toggle('is-danger', allExpanded);
+        button.setAttribute('aria-pressed', String(allExpanded));
     }
+
+    renderMethodTree();
 
     if (peopleList) {
         [...peopleNodes]
@@ -295,7 +410,7 @@ window.initCompetenceGraph = function initCompetenceGraph(fullData, containerId,
                 row.className = 'filter-item';
                 const checkbox = document.createElement('input');
                 checkbox.type = 'checkbox';
-                checkbox.checked = true;
+                checkbox.checked = activePeople.has(person.key);
                 checkbox.dataset.graphGroup = 'people';
                 checkbox.dataset.key = person.key;
                 checkbox.addEventListener('change', () => {
@@ -310,13 +425,48 @@ window.initCompetenceGraph = function initCompetenceGraph(fullData, containerId,
             });
     }
 
-    function setGroup(type, active) {
-        const sourceNodes = type === 'people' ? peopleNodes : competenceNodes;
-        const activeSet = type === 'people' ? activePeople : activeCompetencies;
-        activeSet.clear();
-        if (active) sourceNodes.forEach(node => activeSet.add(node.key));
-        document.querySelectorAll(`[data-graph-group="${type}"]`).forEach(checkbox => { checkbox.checked = active; });
+    function setPeopleVisible(visible) {
+        peopleVisible = visible;
+        activePeople.clear();
+        if (visible) peopleNodes.forEach(node => activePeople.add(node.key));
+        document.querySelectorAll('[data-graph-group="people"]').forEach(checkbox => { checkbox.checked = visible; });
+        const wrapper = container.closest('.methods-wrapper');
+        wrapper?.classList.toggle('people-visible', visible);
+        const visibilityButton = document.querySelector('[data-graph-action="toggle-people"]');
+        const filterButton = document.querySelector('[data-graph-action="toggle-people-filter"]');
+        const filterPanel = document.getElementById('people-filter-panel');
+        if (visibilityButton) visibilityButton.textContent = visible
+            ? labels.hidePeopleLabel || 'Hide people'
+            : labels.showPeopleLabel || 'Show people';
+        if (filterButton) filterButton.hidden = !visible;
+        if (!visible) {
+            peopleFilterOpen = false;
+            if (filterPanel) filterPanel.hidden = true;
+            if (filterButton) filterButton.textContent = labels.showPeopleFilterLabel || 'Filter people';
+        }
+        visibilityButton?.setAttribute('aria-pressed', String(visible));
+        filterButton?.setAttribute('aria-expanded', String(peopleFilterOpen));
         updateGraph();
+    }
+
+    function togglePeopleFilter() {
+        if (!peopleVisible) return;
+        peopleFilterOpen = !peopleFilterOpen;
+        const filterPanel = document.getElementById('people-filter-panel');
+        const filterButton = document.querySelector('[data-graph-action="toggle-people-filter"]');
+        if (filterPanel) filterPanel.hidden = !peopleFilterOpen;
+        filterButton?.setAttribute('aria-expanded', String(peopleFilterOpen));
+        if (filterButton) filterButton.textContent = peopleFilterOpen
+            ? labels.hidePeopleFilterLabel || 'Close people filter'
+            : labels.showPeopleFilterLabel || 'Filter people';
+    }
+
+    function setGroup(type, active) {
+        if (type === 'people') {
+            setPeopleVisible(active);
+            return;
+        }
+        setAllSubcategories(active);
     }
 
     const onLegacyFilter = event => setGroup(event.detail.type, event.detail.active);
@@ -325,8 +475,32 @@ window.initCompetenceGraph = function initCompetenceGraph(fullData, containerId,
 
     document.querySelectorAll('[data-graph-action]').forEach(button => {
         const onClick = () => {
-            const [mode, type] = button.dataset.graphAction.split('-');
-            setGroup(type, mode === 'all');
+            switch (button.dataset.graphAction) {
+                case 'toggle-projects':
+                    projectsVisible = !projectsVisible;
+                    button.setAttribute('aria-pressed', String(projectsVisible));
+                    const language = document.documentElement.lang;
+                    button.textContent = language === 'de'
+                        ? (projectsVisible ? 'Projekte ausblenden' : 'Projekte einblenden')
+                        : language === 'fr'
+                            ? (projectsVisible ? 'Masquer les projets' : 'Afficher les projets')
+                            : (projectsVisible ? 'Hide projects' : 'Show projects');
+                    updateGraph();
+                    break;
+                case 'clear-focus':
+                    selectedKey = null;
+                    applyFocus();
+                    break;
+                case 'toggle-all-subcategories':
+                    setAllSubcategories(!button.classList.contains('is-danger'));
+                    break;
+                case 'toggle-people':
+                    setPeopleVisible(!peopleVisible);
+                    break;
+                case 'toggle-people-filter':
+                    togglePeopleFilter();
+                    break;
+            }
         };
         button.addEventListener('click', onClick);
         cleanupHandlers.push(() => button.removeEventListener('click', onClick));

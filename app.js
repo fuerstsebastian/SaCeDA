@@ -15,6 +15,10 @@ const translations = {
         footer_lda: 'Landesdenkmalamt Saarland',
         menu_open: 'Menü öffnen',
         menu_close: 'Menü schließen',
+        skip_to_content: 'Zum Inhalt springen',
+        navigation_label: 'Hauptnavigation',
+        home_label: 'SaCeDA Startseite',
+        methods_network_label: 'Interaktives Kompetenznetzwerk',
 
         home_eyebrow: 'Saarland Center for Digital Archaeology',
         hero_line_one: 'Vergangenheit',
@@ -69,18 +73,23 @@ const translations = {
 
         methods_kicker: 'Interaktives Forschungsinstrument',
         page_methods: 'Kompetenzen im Netzwerk',
-        intro_methods: 'Erkunden Sie, welche Personen über Projekte mit Methoden und Anwendungsfeldern verbunden sind. Ein Klick auf einen Knoten fokussiert sein direktes Umfeld.',
+        intro_methods: 'Erkunden Sie, wie Kompetenzen, Projekte und Personen im Forschungsverbund zusammenwirken.',
         explorer_hint: 'Knoten anklicken, ziehen oder zoomen',
         filter_people: 'Personen',
-        filter_methods: 'Methoden & Felder',
-        btn_all: 'Alle',
-        btn_none: 'Keine',
+        filter_methods: 'Kompetenzen',
+        show_people: 'Personen einblenden',
+        hide_people: 'Personen ausblenden',
+        toggle_people_filter: 'Personen filtern',
+        hide_people_filter: 'Personenfilter schließen',
+        show_all_subcategories: 'Alle Unterkategorien einblenden',
+        hide_all_subcategories: 'Alle Unterkategorien ausblenden',
+        subcategories: 'Unterkompetenzen',
         inspector_label: 'Aktiver Fokus',
         inspector_idle_title: 'Netzwerk erkunden',
         inspector_idle_text: 'Wählen Sie einen Knoten aus, um Beziehungen hervorzuheben.',
         application_fields: 'Anwendungsfelder',
         legend_person: 'Person',
-        legend_method: 'Methode',
+        legend_method: 'Kompetenz',
         legend_field: 'Anwendungsfeld',
 
         teaching_kicker: 'Lehre & Transfer',
@@ -101,7 +110,14 @@ const translations = {
         detail_pubs: 'Publikationen & Materialien',
         missing_desc: 'Keine Beschreibung verfügbar.',
         missing_summary: 'Keine Zusammenfassung verfügbar.',
-        photo_missing: 'Bild nicht verfügbar'
+        photo_missing: 'Bild nicht verfügbar',
+        graph_show_projects: 'Projekte einblenden',
+        graph_hide_projects: 'Projekte ausblenden',
+        graph_clear_focus: 'Fokus aufheben',
+        graph_connections_one: 'direkte Verbindung',
+        graph_connections_many: 'direkte Verbindungen',
+        graph_open_project: 'Projekt öffnen',
+        graph_expertise_overview: 'Kompetenzübersicht'
     },
     en: {
         nav_home: 'Home',
@@ -115,6 +131,10 @@ const translations = {
         footer_lda: 'State Monuments Office Saarland',
         menu_open: 'Open menu',
         menu_close: 'Close menu',
+        skip_to_content: 'Skip to content',
+        navigation_label: 'Primary navigation',
+        home_label: 'SaCeDA home page',
+        methods_network_label: 'Interactive expertise network',
 
         home_eyebrow: 'Saarland Center for Digital Archaeology',
         hero_line_one: 'Connecting the',
@@ -169,18 +189,23 @@ const translations = {
 
         methods_kicker: 'Interactive research instrument',
         page_methods: 'Expertise in the network',
-        intro_methods: 'Explore how people are connected to methods and application fields through projects. Select a node to focus on its immediate network.',
+        intro_methods: 'Explore how expertise, projects and people work together across the research network.',
         explorer_hint: 'Select, drag or zoom nodes',
         filter_people: 'People',
-        filter_methods: 'Methods & fields',
-        btn_all: 'All',
-        btn_none: 'None',
+        filter_methods: 'Expertise',
+        show_people: 'Show people',
+        hide_people: 'Hide people',
+        toggle_people_filter: 'Filter people',
+        hide_people_filter: 'Close people filter',
+        show_all_subcategories: 'Show all subcategories',
+        hide_all_subcategories: 'Hide all subcategories',
+        subcategories: 'Subcategories',
         inspector_label: 'Active focus',
         inspector_idle_title: 'Explore the network',
         inspector_idle_text: 'Select a node to highlight its relationships.',
         application_fields: 'Application fields',
         legend_person: 'Person',
-        legend_method: 'Method',
+        legend_method: 'Expertise',
         legend_field: 'Application field',
 
         teaching_kicker: 'Teaching & transfer',
@@ -201,7 +226,130 @@ const translations = {
         detail_pubs: 'Publications & resources',
         missing_desc: 'No description available.',
         missing_summary: 'No summary available.',
-        photo_missing: 'Image unavailable'
+        photo_missing: 'Image unavailable',
+        graph_show_projects: 'Show projects',
+        graph_hide_projects: 'Hide projects',
+        graph_clear_focus: 'Clear focus',
+        graph_connections_one: 'direct connection',
+        graph_connections_many: 'direct connections',
+        graph_open_project: 'Open project',
+        graph_expertise_overview: 'Expertise overview'
+    },
+    fr: {
+        nav_home: 'Accueil',
+        nav_projects: 'Projets',
+        nav_people: 'Équipe',
+        nav_competencies: 'Compétences',
+        nav_methods: 'Explorateur',
+        nav_teaching: 'Enseignement',
+        footer_claim: 'L’archéologie numérique relie la recherche, la technologie et le patrimoine culturel.',
+        footer_uni: 'Université de la Sarre',
+        footer_lda: 'Service régional des monuments historiques de la Sarre',
+        menu_open: 'Ouvrir le menu',
+        menu_close: 'Fermer le menu',
+        skip_to_content: 'Aller au contenu',
+        navigation_label: 'Navigation principale',
+        home_label: 'Page d’accueil de SaCeDA',
+        methods_network_label: 'Réseau de compétences interactif',
+
+        home_eyebrow: 'Saarland Center for Digital Archaeology',
+        hero_line_one: 'Le passé',
+        hero_line_two: 'relié autrement.',
+        hero_text: 'Nous associons la recherche archéologique aux méthodes numériques, de l’acquisition des données et de l’analyse assistée par l’IA jusqu’à la restitution virtuelle.',
+        hero_projects: 'Découvrir les projets',
+        hero_explorer: 'Ouvrir l’explorateur',
+        hero_team: 'Équipe et compétences',
+        hero_signal: 'Réseau de recherche actif',
+        stat_projects: 'Projets',
+        stat_people: 'Spécialistes',
+        stat_methods: 'Méthodes',
+        scroll_hint: 'Explorer l’espace de recherche',
+        brief_kicker: 'L’archéologie numérique en réseau',
+        brief_title: 'Un espace de recherche entre données, objets et interprétations.',
+        brief_copy: 'SaCeDA réunit des compétences en archéologie, en gestion du patrimoine et en sciences humaines numériques. La plateforme rend visible l’interaction entre projets, personnes et méthodes.',
+        lens_research: 'Recherche',
+        lens_research_text: 'Les questions archéologiques sont étudiées au moyen de pratiques numériques transparentes et traçables.',
+        lens_technology: 'Méthodes et technologies',
+        lens_technology_text: 'De la géophysique et de la numérisation 3D à la modélisation des données, aux SIG et à l’analyse de réseaux.',
+        lens_network: 'Savoirs en réseau',
+        lens_network_text: 'Compétences, projets et institutions forment un espace de recherche vivant.',
+
+        projects_kicker: 'Portefeuille de recherche',
+        page_projects: 'Découvrir les projets',
+        intro_projects: 'Un aperçu curaté de projets en cours et achevés, de l’archéologie du paysage aux collections numériques.',
+        project_count: 'projets de recherche',
+        more_info: 'Voir le projet',
+        projects_empty: 'Aucun projet n’est actuellement visible avec ce filtre.',
+        filter_all: 'Tous',
+        filter_3d: '3D et visualisation',
+        filter_spatial: 'Espace et paysage',
+        filter_data: 'Données et IA',
+        filter_material: 'Matériaux et objets',
+        filter_institution: 'Institution',
+        filter_all_institutions: 'Toutes les institutions',
+
+        people_kicker: 'Panorama des compétences',
+        page_people: 'Les personnes derrière SaCeDA',
+        intro_people: 'Un réseau interdisciplinaire réunissant recherche, gestion du patrimoine, médiation et méthodes numériques.',
+        role_speaker: 'Porte-parole',
+        role_vice: 'Porte-parole adjoint·e',
+        profile: 'Ouvrir le profil ↗',
+
+        competencies_kicker: 'Compétences du réseau',
+        page_competencies: 'Compétences',
+        intro_competencies: 'Les domaines de compétence de SaCeDA relient les questions archéologiques aux méthodes numériques. Sélectionnez un domaine pour découvrir sa présentation ainsi que les personnes et projets associés.',
+        competence_people: 'Personnes associées',
+        competence_projects: 'Projets associés',
+        competence_no_people: 'Aucune personne n’est actuellement associée directement à ce domaine dans le réseau.',
+        competence_no_projects: 'Aucun projet directement associé ne dispose actuellement d’une page détaillée.',
+
+        methods_kicker: 'Instrument de recherche interactif',
+        page_methods: 'Les compétences en réseau',
+        intro_methods: 'Explorez les liens entre compétences, projets et personnes au sein du réseau de recherche.',
+        explorer_hint: 'Sélectionner, déplacer ou zoomer les nœuds',
+        filter_people: 'Personnes',
+        filter_methods: 'Compétences',
+        show_people: 'Afficher les personnes',
+        hide_people: 'Masquer les personnes',
+        toggle_people_filter: 'Filtrer les personnes',
+        hide_people_filter: 'Fermer le filtre des personnes',
+        show_all_subcategories: 'Afficher toutes les sous-catégories',
+        hide_all_subcategories: 'Masquer toutes les sous-catégories',
+        subcategories: 'Sous-catégories',
+        inspector_label: 'Élément actif',
+        inspector_idle_title: 'Explorer le réseau',
+        inspector_idle_text: 'Sélectionnez un nœud pour mettre en évidence ses relations.',
+        application_fields: 'Domaines d’application',
+        legend_person: 'Personne',
+        legend_method: 'Compétence',
+        legend_field: 'Domaine d’application',
+
+        teaching_kicker: 'Enseignement et transfert',
+        page_teaching: 'Apprendre les méthodes numériques',
+        intro_teaching: 'Théorie, outils et réflexion critique pour la pratique archéologique.',
+        teaching_offer: 'Offre de formation',
+        teaching_text: 'Nos cours transmettent des connaissances théoriques et pratiques sur les méthodes numériques appliquées à l’archéologie. Les étudiant·es travaillent à partir de véritables questions de recherche, de données et d’outils.',
+        teaching_aspect_one: 'Enseignement ancré dans la recherche',
+        teaching_aspect_two: 'Compétences méthodologiques pratiques',
+        teaching_aspect_three: 'Réflexion critique sur les données',
+        lsf_btn: 'Ouvrir le catalogue des cours ↗',
+
+        detail_back: 'Retour aux projets',
+        detail_kicker: 'Projet à la une',
+        detail_team: 'Équipe du projet',
+        detail_methods: 'Méthodes appliquées',
+        detail_partners: 'Partenaires et financement',
+        detail_pubs: 'Publications et ressources',
+        missing_desc: 'Aucune description disponible.',
+        missing_summary: 'Aucun résumé disponible.',
+        photo_missing: 'Image indisponible',
+        graph_show_projects: 'Afficher les projets',
+        graph_hide_projects: 'Masquer les projets',
+        graph_clear_focus: 'Effacer la sélection',
+        graph_connections_one: 'relation directe',
+        graph_connections_many: 'relations directes',
+        graph_open_project: 'Ouvrir le projet',
+        graph_expertise_overview: 'Aperçu des compétences'
     }
 };
 
@@ -222,7 +370,7 @@ function escapeHtml(value = '') {
 
 function localized(value, fallback = '') {
     if (value && typeof value === 'object' && !Array.isArray(value)) {
-        return value[currentLang] || value.de || value.en || fallback;
+        return value[currentLang] || value.en || value.de || fallback;
     }
     return value || fallback;
 }
@@ -277,7 +425,9 @@ function setupNavigation() {
     });
 
     document.querySelector('.brand').addEventListener('click', () => navigateToPage('home'));
-    document.getElementById('lang-toggle').addEventListener('click', toggleLanguage);
+    document.querySelectorAll('[data-lang]').forEach(button => {
+        button.addEventListener('click', () => setLanguage(button.dataset.lang));
+    });
 
     const menuButton = document.querySelector('.mobile-menu-btn');
     const nav = document.querySelector('.nav-links');
@@ -297,6 +447,7 @@ function setupNavigation() {
 function parseHash() {
     const raw = window.location.hash.replace(/^#/, '');
     if (raw.startsWith('project/')) return { page: 'projects', detail: raw.slice(8) };
+    if (raw.startsWith('competencies/')) return { page: 'competencies', detail: null };
     if (['home', 'projects', 'people', 'competencies', 'methods', 'teaching'].includes(raw)) return { page: raw, detail: null };
     return { page: 'home', detail: null };
 }
@@ -307,8 +458,9 @@ function navigateToPage(page, detail = null) {
     renderPage(page, detail, true);
 }
 
-function toggleLanguage() {
-    currentLang = currentLang === 'de' ? 'en' : 'de';
+function setLanguage(language) {
+    if (!translations[language] || language === currentLang) return;
+    currentLang = language;
     localStorage.setItem('saceda-lang', currentLang);
     document.documentElement.lang = currentLang;
     updateStaticTexts();
@@ -319,9 +471,11 @@ function updateStaticTexts() {
     document.querySelectorAll('[data-i18n]').forEach(element => {
         element.textContent = t(element.dataset.i18n);
     });
-    const langButton = document.getElementById('lang-toggle');
-    langButton.textContent = currentLang === 'de' ? 'EN' : 'DE';
-    langButton.setAttribute('aria-label', currentLang === 'de' ? 'Switch to English' : 'Zu Deutsch wechseln');
+    document.querySelectorAll('[data-lang]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.lang === currentLang));
+    });
+    document.querySelector('.navbar')?.setAttribute('aria-label', t('navigation_label'));
+    document.querySelector('.brand')?.setAttribute('aria-label', t('home_label'));
 }
 
 function setActiveNavigation(page) {
@@ -471,6 +625,19 @@ function renderHome(container) {
                 <div class="hero-orbit hero-orbit-mid"></div>
                 <div class="hero-orbit hero-orbit-near"></div>
                 <div class="hero-depth-scan"></div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <span class="hero-art-aura"></span>
+                <span class="hero-art-ring hero-art-ring-one"></span>
+                <span class="hero-art-ring hero-art-ring-two"></span>
+                <span class="hero-art-core">
+                    <img class="hero-art-image" src="images/Faustkeil_umgewandelt_freigestellt.png" alt="">
+                    <span class="hero-art-shimmer"></span>
+                </span>
+                <span class="hero-art-spark hero-art-spark-one"></span>
+                <span class="hero-art-spark hero-art-spark-two"></span>
+                <span class="hero-art-spark hero-art-spark-three"></span>
+                <span class="hero-art-spark hero-art-spark-four"></span>
             </div>
             <div class="hero-inner">
                 <div class="hero-content reveal">
@@ -694,25 +861,25 @@ function initHeroAnimation() {
 
 function humanizeMethod(method) {
     const known = {
-        DataAcquisition: currentLang === 'de' ? 'Datenerfassung' : 'Data acquisition',
-        SpatialDataAcquisition: currentLang === 'de' ? 'Räumliche Datenerfassung' : 'Spatial data acquisition',
-        ObjectAndMaterial: currentLang === 'de' ? 'Objekt & Material' : 'Object & material',
-        MaterialAnalysis: currentLang === 'de' ? 'Materialanalyse' : 'Material analysis',
-        ComputationalArchaeology: currentLang === 'de' ? 'Computational Archaeology' : 'Computational archaeology',
-        SpatialAnalysisGIS: currentLang === 'de' ? 'Raumanalyse & GIS' : 'Spatial analysis & GIS',
-        GeophysicalSurvey: currentLang === 'de' ? 'Geophysik' : 'Geophysical survey',
-        RemoteSensingAndAerialPhotogrammetry: currentLang === 'de' ? 'Fernerkundung & Photogrammetrie' : 'Remote sensing & photogrammetry',
-        '3DDigitizationObject': currentLang === 'de' ? '3D-Digitalisierung' : '3D digitisation',
-        '3DReconstructionAndVisualization': currentLang === 'de' ? '3D-Rekonstruktion' : '3D reconstruction',
-        ArtificialIntelligenceAI: currentLang === 'de' ? 'Künstliche Intelligenz' : 'Artificial intelligence',
-        NetworkAnalysisSNA: currentLang === 'de' ? 'Netzwerkanalyse' : 'Network analysis',
-        DatabasesAndRepositories: currentLang === 'de' ? 'Datenbanken' : 'Databases',
-        DataModellingAndOntologies: currentLang === 'de' ? 'Datenmodellierung' : 'Data modelling',
-        VisualizationAndCommunication: currentLang === 'de' ? 'Visualisierung' : 'Visualisation',
-        DigitalCartographyAndWebGIS: currentLang === 'de' ? 'Digitale Kartographie' : 'Digital cartography',
-        ResearchDataManagementRDM: currentLang === 'de' ? 'Forschungsdatenmanagement' : 'Research data management'
+        DataAcquisition: { de: 'Datenerfassung', en: 'Data acquisition', fr: 'Acquisition de données' },
+        SpatialDataAcquisition: { de: 'Räumliche Datenerfassung', en: 'Spatial data acquisition', fr: 'Acquisition de données spatiales' },
+        ObjectAndMaterial: { de: 'Objekt & Material', en: 'Object & material', fr: 'Objets et matériaux' },
+        MaterialAnalysis: { de: 'Materialanalyse', en: 'Material analysis', fr: 'Analyse des matériaux' },
+        ComputationalArchaeology: { de: 'Computational Archaeology', en: 'Computational archaeology', fr: 'Archéologie computationnelle' },
+        SpatialAnalysisGIS: { de: 'Raumanalyse & GIS', en: 'Spatial analysis & GIS', fr: 'Analyse spatiale et SIG' },
+        GeophysicalSurvey: { de: 'Geophysik', en: 'Geophysical survey', fr: 'Prospection géophysique' },
+        RemoteSensingAndAerialPhotogrammetry: { de: 'Fernerkundung & Photogrammetrie', en: 'Remote sensing & photogrammetry', fr: 'Télédétection et photogrammétrie' },
+        '3DDigitizationObject': { de: '3D-Digitalisierung', en: '3D digitisation', fr: 'Numérisation 3D' },
+        '3DReconstructionAndVisualization': { de: '3D-Rekonstruktion', en: '3D reconstruction', fr: 'Restitution 3D' },
+        ArtificialIntelligenceAI: { de: 'Künstliche Intelligenz', en: 'Artificial intelligence', fr: 'Intelligence artificielle' },
+        NetworkAnalysisSNA: { de: 'Netzwerkanalyse', en: 'Network analysis', fr: 'Analyse de réseaux' },
+        DatabasesAndRepositories: { de: 'Datenbanken', en: 'Databases', fr: 'Bases de données' },
+        DataModellingAndOntologies: { de: 'Datenmodellierung', en: 'Data modelling', fr: 'Modélisation des données' },
+        VisualizationAndCommunication: { de: 'Visualisierung', en: 'Visualisation', fr: 'Visualisation' },
+        DigitalCartographyAndWebGIS: { de: 'Digitale Kartographie', en: 'Digital cartography', fr: 'Cartographie numérique' },
+        ResearchDataManagementRDM: { de: 'Forschungsdatenmanagement', en: 'Research data management', fr: 'Gestion des données de recherche' }
     };
-    if (known[method]) return known[method];
+    if (known[method]) return known[method][currentLang] || known[method].en;
     return String(method)
         .replace(/([a-z])([A-Z0-9])/g, '$1 $2')
         .replace(/([A-Z])([A-Z][a-z])/g, '$1 $2')
@@ -721,7 +888,7 @@ function humanizeMethod(method) {
 }
 
 function localizeCompetenceLabel(label) {
-    if (currentLang !== 'de') return label;
+    if (currentLang === 'en') return label;
     const labels = {
         'Visualization & Communication': 'Visualisierung & Vermittlung',
         'Spatial Data Acquisition': 'Räumliche Datenerfassung',
@@ -738,7 +905,23 @@ function localizeCompetenceLabel(label) {
         'Landscape Archaeology': 'Landschaftsarchäologie',
         'Building Archaeology': 'Bauforschung'
     };
-    return labels[label] || label;
+    const frenchLabels = {
+        'Visualization & Communication': 'Visualisation et médiation',
+        'Spatial Data Acquisition': 'Acquisition de données spatiales',
+        'Object & Material Data Acquisition': 'Acquisition de données sur les objets et les matériaux',
+        'Research Data Management (RDM)': 'Gestion des données de recherche',
+        '3D Modelling & Reconstruction': 'Modélisation et restitution 3D',
+        'Methodological Reflection': 'Réflexion méthodologique',
+        'Other Acquisition Methods': 'Autres méthodes d’acquisition',
+        'Computational Archaeology (Analysis)': 'Archéologie computationnelle (analyse)',
+        'Data Management & Modelling': 'Gestion et modélisation des données',
+        'Spatial Analysis (GIS)': 'Analyse spatiale (SIG)',
+        'Data Acquisition': 'Acquisition de données',
+        'Cultural Heritage Studies': 'Études du patrimoine culturel',
+        'Landscape Archaeology': 'Archéologie du paysage',
+        'Building Archaeology': 'Archéologie du bâti'
+    };
+    return (currentLang === 'fr' ? frenchLabels : labels)[label] || label;
 }
 
 function projectDisplayMethods(project) {
@@ -1203,7 +1386,7 @@ function competenceProjectRoute(projectNode) {
     const label = projectNode.attributes.label;
     if (networkProjectRoutes[label]) return networkProjectRoutes[label];
     const project = (store.projects.projects || []).find(item =>
-        item.title?.de === label || item.title?.en === label || item.id === label
+        item.title?.de === label || item.title?.en === label || item.title?.fr === label || item.id === label
     );
     return project?.id || null;
 }
@@ -1231,7 +1414,8 @@ function renderCompetencies(container) {
     const orderedCompetencies = [...competenceDefinitions].sort((a, b) =>
         localized(a.title).localeCompare(localized(b.title), currentLang)
     );
-    let selectedCompetenceId = orderedCompetencies[0]?.id;
+    const requestedCompetence = decodeURIComponent(location.hash.slice('#competencies/'.length));
+    let selectedCompetenceId = orderedCompetencies.find(item => item.id === requestedCompetence)?.id || orderedCompetencies[0]?.id;
 
     const detailMarkup = competence => {
         const index = orderedCompetencies.findIndex(item => item.id === competence.id) + 1;
@@ -1311,54 +1495,62 @@ function renderCompetencies(container) {
 
 function renderMethods(container) {
     container.innerHTML = `
-        <header class="page-header reveal">
-            <div class="explorer-intro-row">
-                <div>
-                    <span class="page-kicker">${t('methods_kicker')}</span>
-                    <h1 class="page-title">${t('page_methods')}</h1>
-                </div>
+        <header class="page-header explorer-page-header reveal">
+            <div class="explorer-title-block">
+                <span class="page-kicker">${t('methods_kicker')}</span>
+                <h1 class="page-title">${t('page_methods')}</h1>
+                <p class="section-intro">${t('intro_methods')}</p>
                 <span class="explorer-hint">${t('explorer_hint')}</span>
             </div>
-            <p class="section-intro">${t('intro_methods')}</p>
         </header>
         <div class="methods-wrapper reveal">
             <aside class="methods-sidebar">
                 <div class="sidebar-header"><h3>${t('filter_methods')}</h3></div>
                 <div class="sidebar-controls">
-                    <button class="control-btn" type="button" data-graph-action="all-methods">${t('btn_all')}</button>
-                    <button class="control-btn" type="button" data-graph-action="none-methods">${t('btn_none')}</button>
+                    <button class="control-btn subcategory-toggle" type="button" data-graph-action="toggle-all-subcategories">${t('show_all_subcategories')}</button>
                 </div>
                 <div class="sidebar-list" id="filter-methods-list"></div>
+                <div class="graph-inspector" id="graph-inspector" aria-live="polite"></div>
             </aside>
             <div class="methods-stage">
-                <div id="methods-canvas-container" aria-label="Interaktives Kompetenznetzwerk"></div>
+                <div class="graph-toolbar">
+                    <button class="control-btn" type="button" data-graph-action="toggle-projects" aria-pressed="false">${t('graph_show_projects')}</button>
+                    <button class="control-btn" type="button" data-graph-action="clear-focus">${t('graph_clear_focus')}</button>
+                </div>
+                <div id="methods-canvas-container" aria-label="${t('methods_network_label')}"></div>
                 <div class="graph-legend" aria-hidden="true">
                     <span class="legend-item"><i class="legend-dot person"></i>${t('legend_person')}</span>
                     <span class="legend-item"><i class="legend-dot method"></i>${t('legend_method')}</span>
-                    <span class="legend-item"><i class="legend-dot field"></i>${t('legend_field')}</span>
+                    <span class="legend-item"><i class="legend-dot project"></i>${t('nav_projects')}</span>
                 </div>
             </div>
-            <aside class="methods-sidebar right">
-                <div class="graph-inspector" id="graph-inspector">
-                    <span class="inspector-label">${t('inspector_label')}</span>
-                    <strong>${t('inspector_idle_title')}</strong>
-                    <p>${t('inspector_idle_text')}</p>
+            <aside class="methods-sidebar right people-dock" id="people-dock">
+                <div class="people-dock-actions">
+                    <button class="control-btn people-visibility-toggle" type="button" data-graph-action="toggle-people">${t('show_people')}</button>
+                    <button class="control-btn people-filter-toggle" type="button" data-graph-action="toggle-people-filter" hidden>${t('toggle_people_filter')}</button>
                 </div>
-                <div class="sidebar-header"><h3>${t('filter_people')}</h3></div>
-                <div class="sidebar-controls">
-                    <button class="control-btn" type="button" data-graph-action="all-people">${t('btn_all')}</button>
-                    <button class="control-btn" type="button" data-graph-action="none-people">${t('btn_none')}</button>
+                <div class="people-filter-panel" id="people-filter-panel" hidden>
+                    <div class="sidebar-header"><h3>${t('filter_people')}</h3></div>
+                    <div class="sidebar-list" id="filter-people-list"></div>
                 </div>
-                <div class="sidebar-list" id="filter-people-list"></div>
             </aside>
         </div>`;
 
     if (window.initCompetenceGraph && store.network) {
         window.initCompetenceGraph(store.network, 'methods-canvas-container', {
+            projectRoute: competenceProjectRoute,
+            descriptions: competenceDefinitions.map(item => ({ ...item, title: localized(item.title) })),
             applicationFieldsLabel: t('application_fields'),
+            subcategoriesLabel: t('subcategories'),
             inspectorLabel: t('inspector_label'),
             inspectorIdleTitle: t('inspector_idle_title'),
             inspectorIdleText: t('inspector_idle_text'),
+            showPeopleLabel: t('show_people'),
+            hidePeopleLabel: t('hide_people'),
+            showPeopleFilterLabel: t('toggle_people_filter'),
+            hidePeopleFilterLabel: t('hide_people_filter'),
+            showAllSubcategoriesLabel: t('show_all_subcategories'),
+            hideAllSubcategoriesLabel: t('hide_all_subcategories'),
             roles: {
                 Person: t('legend_person'),
                 Method: t('legend_method'),

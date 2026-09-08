@@ -19,7 +19,7 @@
         <span class="atmosphere-cursor"></span>
     </div>
 
-    <a class="skip-link" href="#app-content">Zum Inhalt springen</a>
+    <a class="skip-link" href="#app-content" data-i18n="skip_to_content">Zum Inhalt springen</a>
 
     <nav class="navbar" aria-label="Hauptnavigation">
         <div class="nav-container">
@@ -43,7 +43,11 @@
             </ul>
 
             <div class="nav-actions">
-                <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch to English">EN</button>
+                <div class="language-selector" role="group" aria-label="Language selection">
+                    <button class="lang-btn" type="button" data-lang="de" lang="de" aria-pressed="true">DE</button>
+                    <button class="lang-btn" type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+                    <button class="lang-btn" type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+                </div>
                 <button class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
                     <span></span><span></span>
                 </button>
