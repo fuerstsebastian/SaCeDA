@@ -146,7 +146,7 @@
         event.preventDefault();
         const candidate = input.value.trim();
         if (!candidate) {
-            errorEl.textContent = "Bitte geben Sie das Passwort ein.";
+            errorEl.textContent = "Bitte gib das Passwort ein.";
             input.focus();
             return;
         }
@@ -156,7 +156,7 @@
             if (hash === EXPECTED_HASH) {
                 unlock();
             } else {
-                errorEl.textContent = "Das eingegebene Passwort ist nicht korrekt. Bitte versuchen Sie es erneut.";
+                errorEl.textContent = "Das eingegebene Passwort stimmt leider nicht. Versuch es bitte noch einmal.";
                 input.select();
                 input.focus();
             }
