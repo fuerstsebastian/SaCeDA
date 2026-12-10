@@ -3,84 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#071018">
-    <meta name="description" content="SaCeDA – das Saarland Center for Digital Archaeology. Projekte, Kompetenzen und digitale Methoden im Forschungsverbund entdecken.">
-    <title>SaCeDA – Saarland Center for Digital Archaeology</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="js/d3.v7.min.js"></script>
+    <meta name="theme-color" content="#f4f3ef">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+    <title>SACEDA – Variantenauswahl</title>
+    <link rel="icon" href="assets/saceda-mark.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/space-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="gate.css">
+    <script src="gate.js" defer></script>
 </head>
 <body>
-    <div class="site-atmosphere" aria-hidden="true">
-        <span class="atmosphere-grain"></span>
-        <span class="atmosphere-strata"></span>
-        <span class="ambient-orb ambient-orb-one"></span>
-        <span class="ambient-orb ambient-orb-two"></span>
-        <span class="ambient-orb ambient-orb-three"></span>
-        <span class="atmosphere-cursor"></span>
-    </div>
-
-    <a class="skip-link" href="#app-content" data-i18n="skip_to_content">Zum Inhalt springen</a>
-
-    <nav class="navbar" aria-label="Hauptnavigation">
-        <div class="nav-container">
-            <button class="brand" type="button" aria-label="SaCeDA Startseite">
-                <span class="brand-mark" aria-hidden="true">
-                    <span></span><span></span><span></span>
+    <main class="shell">
+        <div class="card">
+            <header class="brand">
+                <span class="brand-badge" aria-hidden="true">
+                    <img src="assets/saceda-mark.svg" alt="" width="28" height="28">
                 </span>
-                <span class="brand-copy">
-                    <strong>SaCeDA</strong>
-                    <small>Saarland Center for Digital Archaeology</small>
-                </span>
-            </button>
-
-            <ul class="nav-links" id="primary-nav">
-                <li><a href="#home" data-page="home" class="active" data-i18n="nav_home">Start</a></li>
-                <li><a href="#projects" data-page="projects" data-i18n="nav_projects">Projekte</a></li>
-                <li><a href="#people" data-page="people" data-i18n="nav_people">Team</a></li>
-                <li><a href="#competencies" data-page="competencies" data-i18n="nav_competencies">Kompetenzen</a></li>
-                <li><a href="#methods" data-page="methods" data-i18n="nav_methods">Explorer</a></li>
-                <li><a href="#teaching" data-page="teaching" data-i18n="nav_teaching">Lehre</a></li>
-            </ul>
-
-            <div class="nav-actions">
-                <div class="language-selector" role="group" aria-label="Language selection">
-                    <button class="lang-btn" type="button" data-lang="de" lang="de" aria-pressed="true">DE</button>
-                    <button class="lang-btn" type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
-                    <button class="lang-btn" type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+                <div class="brand-text">
+                    <strong>SACEDA</strong>
+                    <span>Saarland Center for Digital Archaeology</span>
                 </div>
-                <button class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
-                    <span></span><span></span>
-                </button>
-            </div>
+            </header>
+
+            <!-- Passwortabfrage -->
+            <section id="gate-view" aria-labelledby="gate-heading">
+                <p class="eyebrow">Interne Vorschau</p>
+                <h1 id="gate-heading">Zugang zur Variantenauswahl</h1>
+                <p class="lead">
+                    Dieser Bereich dient der internen Abstimmung über die neue SACEDA-Website.
+                    Bitte geben Sie das Passwort ein, um zur Übersicht der drei Entwürfe zu gelangen.
+                </p>
+
+                <form id="gate-form" class="gate-form" novalidate>
+                    <label for="access-password" class="field-label">Passwort</label>
+                    <div class="password-row">
+                        <input
+                            id="access-password"
+                            name="password"
+                            type="password"
+                            autocomplete="current-password"
+                            required
+                            autofocus
+                            aria-describedby="gate-error"
+                        >
+                        <button
+                            type="button"
+                            id="toggle-visibility"
+                            class="toggle-btn"
+                            aria-label="Passwort anzeigen"
+                            aria-pressed="false"
+                        >Anzeigen</button>
+                    </div>
+                    <p id="gate-error" class="error-msg" role="alert" aria-live="polite"></p>
+                    <button type="submit" id="gate-submit" class="submit-btn">Zugang öffnen</button>
+                </form>
+
+                <noscript>
+                    <p class="noscript-msg">
+                        Für die Passwortprüfung wird JavaScript benötigt. Bitte aktivieren Sie JavaScript in Ihrem Browser.
+                    </p>
+                </noscript>
+            </section>
+
+            <!-- Freigeschaltete Startseite -->
+            <section id="selection-view" class="selection-view" aria-labelledby="selection-heading" hidden>
+                <p class="eyebrow">Interne Abstimmung</p>
+                <h1 id="selection-heading" tabindex="-1">Drei Varianten der SACEDA-Website</h1>
+                <p class="lead">
+                    Über die drei Links unten gelangen Sie zu drei Gestaltungsvarianten für die neue SACEDA-Website.
+                    Jede Variante öffnet sich in einem neuen Browser-Tab, sodass Sie alle Entwürfe in Ruhe ansehen und vergleichen können.
+                </p>
+                <p class="lead">
+                    Bitte schauen Sie sich die drei Varianten an und stimmen Sie ab, welche Fassung Ihnen am besten gefällt.
+                </p>
+
+                <nav class="variants" aria-label="Website-Varianten">
+                    <a
+                        id="link-v1"
+                        class="variant-btn"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Variante 1 in neuem Tab öffnen"
+                    >
+                        <span class="variant-index" aria-hidden="true">01</span>
+                        <span class="variant-label">Variante 1</span>
+                        <span class="variant-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a
+                        id="link-v2"
+                        class="variant-btn"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Variante 2 in neuem Tab öffnen"
+                    >
+                        <span class="variant-index" aria-hidden="true">02</span>
+                        <span class="variant-label">Variante 2</span>
+                        <span class="variant-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a
+                        id="link-v3"
+                        class="variant-btn"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Variante 3 in neuem Tab öffnen"
+                    >
+                        <span class="variant-index" aria-hidden="true">03</span>
+                        <span class="variant-label">Variante 3</span>
+                        <span class="variant-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </nav>
+
+                <div class="feedback-box">
+                    <h2 class="feedback-heading">Stimme &amp; Feedback senden</h2>
+                    <p class="feedback-copy">
+                        Ihre Favoriten-Wahl sowie Anmerkungen oder Änderungswünsche senden Sie bitte direkt per E-Mail an Sebastian Fürst:
+                    </p>
+                    <a
+                        id="feedback-mail"
+                        class="mail-link"
+                        href="mailto:sebastian.fuerst@uni-saarland.de?subject=Abstimmung%20SACEDA-Website"
+                    >sebastian.fuerst@uni-saarland.de</a>
+                </div>
+
+                <div class="meta-bar">
+                    <span>Alle drei Entwürfe öffnen sich jeweils in einem neuen Tab.</span>
+                    <button type="button" id="lock-btn" class="lock-btn">Ansicht sperren</button>
+                </div>
+            </section>
         </div>
-    </nav>
-
-    <main id="app-content" tabindex="-1" aria-live="polite"></main>
-
-    <footer>
-        <div class="footer-content">
-            <div class="footer-brand">
-                <span class="brand-mark small" aria-hidden="true"><span></span><span></span><span></span></span>
-                <div>
-                    <strong>SaCeDA</strong>
-                    <p data-i18n="footer_claim">Digitale Archäologie vernetzt Forschung, Technologie und kulturelles Erbe.</p>
-                </div>
-            </div>
-            <div class="footer-meta">
-                <div class="footer-institutions">
-                    <span data-i18n="footer_uni">Universität des Saarlandes</span>
-                    <span data-i18n="footer_lda">Landesdenkmalamt Saarland</span>
-                </div>
-                <div class="legal-links">
-                    <a href="https://www.uni-saarland.de/impressum.html" target="_blank" rel="noopener">Impressum</a>
-                    <a href="datenschutz.html">Datenschutz</a>
-                </div>
-                <p class="copyright">&copy; 2025 Saarland Center for Digital Archaeology</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="app.js"></script>
-    <script src="methods-graph.js"></script>
+    </main>
 </body>
 </html>

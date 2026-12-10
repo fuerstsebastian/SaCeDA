@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de" data-variant="v1">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06090C">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+    <meta name="description" content="SACEDA – das Saarland Center for Digital Archaeology. Projekte, Kompetenzen und digitale Methoden im Forschungsverbund entdecken.">
+    <title>SACEDA – Saarland Center for Digital Archaeology</title>
+    <link rel="icon" href="images/logos/saceda-mark.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/space-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="site.css">
+    <script src="js/d3.v7.min.js" defer></script>
+</head>
+<body class="is-loading">
+    <div class="site-atmosphere" aria-hidden="true">
+        <span class="atmosphere-grain"></span>
+        <span class="atmosphere-strata"></span>
+        <span class="ambient-orb ambient-orb-one"></span>
+        <span class="ambient-orb ambient-orb-two"></span>
+        <span class="ambient-orb ambient-orb-three"></span>
+        <span class="atmosphere-cursor"></span>
+
+    </div>
+
+    <a class="skip-link" href="#app-content" data-i18n="skip_to_content">Zum Inhalt springen</a>
+
+    <nav class="navbar" aria-label="Hauptnavigation">
+        <div class="nav-container">
+            <button class="brand" type="button" aria-label="SACEDA Startseite">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="images/logos/saceda-mark.svg" alt="">
+                </span>
+                <span class="brand-copy">
+                    <strong>SACEDA</strong>
+                    <small>Saarland Center for Digital Archaeology</small>
+                </span>
+            </button>
+
+            <ul class="nav-links" id="primary-nav">
+                <li><a href="#about" data-page="about" data-i18n="nav_about">Über uns</a></li>
+                <li><a href="#projects" data-page="projects" data-i18n="nav_projects">Forschung</a></li>
+                <li><a href="#people" data-page="people" data-i18n="nav_people">Team</a></li>
+                <li><a href="#competencies" data-page="competencies" data-i18n="nav_competencies">Kompetenzen</a></li>
+                <li><a href="#methods" data-page="methods" data-i18n="nav_methods">Explorer</a></li>
+                <li><a href="#teaching" data-page="teaching" data-i18n="nav_teaching">Lehre</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="language-selector" role="group" aria-label="Language selection">
+                    <button class="lang-btn" type="button" data-lang="de" lang="de" aria-pressed="true">DE</button>
+                    <button class="lang-btn" type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+                    <button class="lang-btn" type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+                </div>
+                <button class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="app-content" tabindex="-1"><p class="container">SACEDA wird geladen …</p></main>
+    <noscript><p class="container">Der Explorer benötigt JavaScript. Bitte aktivieren Sie es, um Projekte und Kompetenzen zu entdecken. <a href="datenschutz.html">Datenschutz</a></p></noscript>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="brand-mark small" aria-hidden="true"><img src="images/logos/saceda-mark.svg" alt=""></span>
+                <div>
+                    <strong>SACEDA</strong>
+                    <p data-i18n="footer_claim">Digitale Archäologie vernetzt Forschung, Technologie und kulturelles Erbe.</p>
+                </div>
+            </div>
+            <div class="footer-meta">
+                <div class="footer-institutions">
+                    <span data-i18n="footer_uni">Universität des Saarlandes</span>
+                    <span data-i18n="footer_lda">Landesdenkmalamt Saarland</span>
+                </div>
+                <div class="legal-links">
+                    <a href="impressum.html" data-i18n="legal">Impressum</a>
+                    <a href="datenschutz.html" data-i18n="privacy">Datenschutz</a>
+                    <button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="false">Animation pausieren</button>
+                </div>
+                <p class="copyright">&copy; 2026 Saarland Center for Digital Archaeology</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/asset-manifest.js" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/i18n-r2.js" defer></script>
+    <script src="js/pages.js" defer></script>
+    <script src="js/variant.js" defer></script>
+    <script src="js/methods-graph.js" defer></script>
+</body>
+</html>
